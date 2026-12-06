@@ -3652,16 +3652,16 @@ theorem isEndofinite_of_isFiniteDimensional {A : Type u} [Ring A] [Algebra k A]
   have hstrict : StrictMono toKSub := fun W₁ W₂ hlt =>
     lt_of_le_of_ne (toKSub.monotone hlt.le) fun heq =>
       hlt.ne (SetLike.ext fun x => SetLike.ext_iff.mp heq x)
-  have hkGT : IsWellFounded (Submodule k M) (· > ·) := inferInstance
-  have hkLT : IsWellFounded (Submodule k M) (· < ·) := inferInstance
+  have hkGT : WellFounded ((· > ·) : Submodule k M → _ → Prop) := wellFounded_gt
+  have hkLT : WellFounded ((· < ·) : Submodule k M → _ → Prop) := wellFounded_lt
   have hwfGT : WellFounded ((· > ·) : Submodule (Module.End A M) M → _ → Prop) :=
     Subrelation.wf (r := InvImage (· > ·) toKSub) (fun h => hstrict h)
-      (InvImage.wf toKSub hkGT.wf)
+      (InvImage.wf toKSub hkGT)
   have hwfLT : WellFounded ((· < ·) : Submodule (Module.End A M) M → _ → Prop) :=
     Subrelation.wf (r := InvImage (· < ·) toKSub) (fun h => hstrict h)
-      (InvImage.wf toKSub hkLT.wf)
+      (InvImage.wf toKSub hkLT)
   exact isFiniteLength_iff_isNoetherian_isArtinian.mpr
-    ⟨isNoetherian_iff.mpr hwfGT, ⟨hwfLT⟩⟩
+    ⟨isNoetherian_iff.mpr hwfGT, ⟨hwfLT.apply⟩⟩
 
 /-- Complete classification of indecomposable endofinite left `ShiftLeavitt P`-modules: a left
 `ShiftLeavitt P`-module `M` is indecomposable and endofinite if and only if `M ≅ S_m` for some

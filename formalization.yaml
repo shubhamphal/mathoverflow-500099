@@ -1,0 +1,367 @@
+version: "v0.4"
+
+project:
+  name: mathoverflow-500099
+  description: >-
+    Lean 4 formalization answering MathOverflow question 500099 (posed by
+    kevkev1695, September 2025) in the negative across all type universes:
+    over every non-locally-finite field k of arbitrary characteristic (every
+    field of characteristic zero and every field of positive characteristic p
+    not algebraic over F_p, including F_p(X) and its algebraic closure for
+    every prime p), constructs a finitely presented associative unital
+    k-algebra on 5 generators with 12 distinct defining relations that admits
+    infinitely many pairwise non-isomorphic finite-dimensional simple left
+    modules (complete binary-tree modules S_m of dimension and exact
+    endolength 2^m - 1 for all m >= 1) yet admits no generic left module.
+    Classifies all endofinite left modules over the unified affine-shift
+    truncated Leavitt algebra ShiftLeavitt P via spectral-polynomial
+    annihilation and canonical tree-isotypic decomposition, proving automatic
+    semisimplicity, splitting of finite-dimensional extensions, failure of
+    strongly unbounded type, left and right non-Noetherianity, absence of
+    polynomial identities, and the positive endolength-1 generic-module
+    converse for infinite-dimensional left Ore, left Noetherian, and
+    commutative domains.
+  authors:
+    - Shubham Milind Phal
+    - Gemini (Google DeepMind)
+  license: Apache-2.0
+  responsible_maintainers:
+    - Shubham Milind Phal
+
+classification:
+  arxiv:
+    - math.RA
+    - math.RT
+  msc2020:
+    - "16D70"
+    - "16G60"
+    - "16S15"
+
+sources:
+  - type: forum
+    title: "Generic modules over finitely presented algebras of infinite representation type"
+    authors:
+      - kevkev1695
+    location: "https://mathoverflow.net/questions/500099"
+    relationship: background
+    note: >-
+      MathOverflow question 500099 (asked September 8, 2025) asking whether
+      every finitely presented associative unital algebra over an infinite
+      field admitting infinitely many pairwise non-isomorphic
+      finite-dimensional indecomposable left modules must admit an
+      infinite-dimensional indecomposable left module of finite length over
+      its endomorphism ring.
+    license: CC-BY-SA-4.0
+    author_endorsement: not-contacted
+  - type: original-proof
+    title: "Generic Modules over Finitely Presented Algebras of Infinite Representation Type"
+    authors:
+      - Shubham Milind Phal
+      - Gemini (Google DeepMind)
+    location: "paper/mathoverflow_500099.pdf"
+    relationship: other
+    note: >-
+      Self-contained 29-page companion paper bundled at
+      paper/mathoverflow_500099.tex and paper/mathoverflow_500099.pdf with
+      line-anchored correspondence to Mathoverflow500099.lean and candid
+      discussion of the open locally finite infinite field boundary
+      (Remark 1.6).
+    license: Apache-2.0
+    author_endorsement: participated
+
+status:
+  scope: complete
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - Gemini
+      framework: Google DeepMind multi-agent proving harness
+      tool_setup: >-
+        Gemini multi-agent system performing proof construction, Lean 4
+        formalization against Mathlib, kernel and axiom verification,
+        comparator checking, and AMS paper preparation.
+
+fidelity:
+  divergences: ""
+
+review:
+  status: self-assessed
+  reviewers:
+    - Shubham Milind Phal
+  notes: >-
+    Verified with zero sorry declarations, strict Mathlib standard linter
+    cleanliness, standard Lean axioms only (propext, Classical.choice,
+    Quot.sound), and independent comparator verification of all 50 exported
+    theorems (and all 82 proof obligations in comparator.json) against
+    Challenge.lean.
+
+alignment:
+  namespace: Mathoverflow500099
+  entrypoints:
+    - Mathoverflow500099.lean
+    - Challenge.lean
+    - Solution.lean
+  definitions:
+    - lean: Mathoverflow500099.IsFinitelyPresented
+      source: "paper/mathoverflow_500099.pdf (Section 1.1)"
+      note: "Mathoverflow500099.lean:L87. Finite presentation."
+    - lean: Mathoverflow500099.IsIndecomposableModule
+      source: "paper/mathoverflow_500099.pdf (Section 1.1)"
+      note: "Mathoverflow500099.lean:L94. Indecomposable module."
+    - lean: Mathoverflow500099.IsFiniteDimensional
+      source: "paper/mathoverflow_500099.pdf (Section 1.1)"
+      note: "Mathoverflow500099.lean:L98. Finite-dimensional module."
+    - lean: Mathoverflow500099.IsGenericModule
+      source: "paper/mathoverflow_500099.pdf (Section 1.1)"
+      note: "Mathoverflow500099.lean:L104. Generic module."
+    - lean: Mathoverflow500099.HasInfiniteRepresentationType
+      source: "paper/mathoverflow_500099.pdf (Section 1.1)"
+      note: "Mathoverflow500099.lean:L109. Infinite rep. type."
+    - lean: Mathoverflow500099.IsStronglyUnbounded
+      source: "paper/mathoverflow_500099.pdf (Section 1.1)"
+      note: "Mathoverflow500099.lean:L116. Strongly unbounded."
+    - lean: Mathoverflow500099.IsLocallyFiniteField
+      source: "paper/mathoverflow_500099.pdf (Section 1.2)"
+      note: "Mathoverflow500099.lean:L124. Locally finite field."
+    - lean: Mathoverflow500099.ShiftParams
+      source: "paper/mathoverflow_500099.pdf (Definition 2.1)"
+      note: "Mathoverflow500099.lean:L183. Affine shift datum."
+    - lean: Mathoverflow500099.ShiftLeavitt
+      source: "paper/mathoverflow_500099.pdf (Definition 2.2)"
+      note: "Mathoverflow500099.lean:L327. Algebra A(P)."
+    - lean: Mathoverflow500099.TruncatedLeavitt
+      source: "paper/mathoverflow_500099.pdf (Definition 2.2)"
+      note: "Mathoverflow500099.lean:L332. Char.-zero A_k."
+    - lean: Mathoverflow500099.MultTruncatedLeavitt
+      source: "paper/mathoverflow_500099.pdf (Definition 2.2)"
+      note: "Mathoverflow500099.lean:L337. Mult. A_{k, zeta}."
+    - lean: Mathoverflow500099.ShiftLeavitt.specPoly
+      source: "paper/mathoverflow_500099.pdf (Equation)"
+      note: "Mathoverflow500099.lean:L416. 8) (spectral polynomial P_N(z)."
+    - lean: Mathoverflow500099.ShiftLeavitt.liftAlgHom
+      source: "paper/mathoverflow_500099.pdf (Theorem 2.3)"
+      note: "Mathoverflow500099.lean:L513. 2) (universal lift."
+    - lean: Mathoverflow500099.TreeNode
+      source: "paper/mathoverflow_500099.pdf (Definition 3.1)"
+      note: "Mathoverflow500099.lean:L799. Tree nodes T_m."
+    - lean: Mathoverflow500099.treeRep
+      source: "paper/mathoverflow_500099.pdf (Lemma 3.4)"
+      note: "Mathoverflow500099.lean:L1113. Representation rho_m."
+    - lean: Mathoverflow500099.TreeModule
+      source: "paper/mathoverflow_500099.pdf (Theorem 3.6)"
+      note: "Mathoverflow500099.lean:L1118. Tree module S_m."
+    - lean: Mathoverflow500099.treeModule_end_algEquiv
+      source: "paper/mathoverflow_500099.pdf (Theorem 3.6)"
+      note: "Mathoverflow500099.lean:L1468. 3) (k cong mathrm{End}_{A(P)}(S_m)."
+    - lean: Mathoverflow500099.RootSpace
+      source: "paper/mathoverflow_500099.pdf (Definition 5.1)"
+      note: "Mathoverflow500099.lean:L2645. 1) (root space R_t(M)."
+    - lean: Mathoverflow500099.specPoly_module_linearEquiv
+      source: "paper/mathoverflow_500099.pdf (Theorem 5.3)"
+      note: "Mathoverflow500099.lean:L3399. Canonical tree decomposition."
+  statements:
+    - lean: Mathoverflow500099.ShiftLeavitt.isFinitelyPresented
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 2.3)"
+      note: "Mathoverflow500099.lean:L364. 1) (finite presentation."
+    - lean: Mathoverflow500099.ShiftLeavitt.isTuple_generators
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 2.3)"
+      note: "Mathoverflow500099.lean:L429. 2) (generator relations."
+    - lean: Mathoverflow500099.ShiftLeavitt.induction_on
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 2.3)"
+      note: "Mathoverflow500099.lean:L555. 3) (generator induction."
+    - lean: Mathoverflow500099.card_treeNode
+      type: proposition
+      source: "paper/mathoverflow_500099.pdf (Proposition 3.2)"
+      note: "Mathoverflow500099.lean:L859. |mathcal{T}_m| = 2^m - 1."
+    - lean: Mathoverflow500099.finrank_treeModule
+      type: proposition
+      source: "paper/mathoverflow_500099.pdf (Proposition 3.2)"
+      note: "Mathoverflow500099.lean:L1156. Dim_k S_m = 2^m - 1."
+    - lean: Mathoverflow500099.treeRep_matrixUnit
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 3.6)"
+      note: "Mathoverflow500099.lean:L1346. 1) (matrix units q_u e p_v."
+    - lean: Mathoverflow500099.treeRep_surjective
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 3.6)"
+      note: "Mathoverflow500099.lean:L1363. 2) (surjectivity of rho_m."
+    - lean: Mathoverflow500099.isSimpleModule_treeModule
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 3.6)"
+      note: "Mathoverflow500099.lean:L1388. 3) (simplicity of S_m."
+    - lean: Mathoverflow500099.treeModule_end_eq_smul
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 3.6)"
+      note: "Mathoverflow500099.lean:L1424. 3) (scalar endomorphisms."
+    - lean: Mathoverflow500099.isFiniteDimensional_and_indecomposable_treeModuleCat
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 3.6)"
+      note: "Mathoverflow500099.lean:L1474. 3) (fin.-dim. indecomposable."
+    - lean: Mathoverflow500099.treeModule_nonempty_equiv_iff
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 3.6)"
+      note: "Mathoverflow500099.lean:L1503. 4) (S_m cong S_n iff m = n."
+    - lean: Mathoverflow500099.hasInfiniteRepresentationType
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 3.6)"
+      note: "Mathoverflow500099.lean:L1516. 4) (infinite rep. type."
+    - lean: Mathoverflow500099.specPoly_pow_annihilate_of_divisionRing
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 4.3)"
+      note: "Mathoverflow500099.lean:L1822. Division-ring bimodules."
+    - lean: Mathoverflow500099.specPoly_pow_annihilate_of_compositionSeries
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 4.6)"
+      note: "Mathoverflow500099.lean:L2207. Ascending E-socle bound."
+    - lean: Mathoverflow500099.specPoly_annihilate_of_pow_annihilate
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 4.8)"
+      note: "Mathoverflow500099.lean:L2604. Jordan-block elimination."
+    - lean: Mathoverflow500099.specPoly_annihilate_of_endofinite
+      type: corollary
+      source: "paper/mathoverflow_500099.pdf (Corollary 4.9)"
+      note: "Mathoverflow500099.lean:L2626. Endofinite annihilation."
+    - lean: Mathoverflow500099.isSemisimpleModule_of_specPoly_annihilate
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 5.4)"
+      note: "Mathoverflow500099.lean:L3492. 1) (semisimplicity for P_N(z) M = 0."
+    - lean: Mathoverflow500099.isSemisimpleModule_of_endofinite
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 5.4)"
+      note: "Mathoverflow500099.lean:L3566. 2) (endofinite semisimplicity."
+    - lean: Mathoverflow500099.exists_treeModule_equiv_of_indecomposable_specPoly
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 5.4)"
+      note: "Mathoverflow500099.lean:L3574. 1) (indecomposables for P_N(z) M = 0."
+    - lean: Mathoverflow500099.isEndofinite_of_isFiniteDimensional
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 5.4)"
+      note: "Mathoverflow500099.lean:L3634. 2) (fin.-dim. implies endofinite."
+    - lean: Mathoverflow500099.indecomposable_endofinite_iff
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 5.4)"
+      note: "Mathoverflow500099.lean:L3669. 3) (indecomposable endofinite criterion."
+    - lean: Mathoverflow500099.not_exists_genericModule_shiftLeavitt
+      type: corollary
+      source: "paper/mathoverflow_500099.pdf (Corollary 5.5)"
+      note: "Mathoverflow500099.lean:L3696. 1) (no generic modules."
+    - lean: Mathoverflow500099.isSemisimpleModule_of_isFiniteDimensional
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 5.4)"
+      note: "Mathoverflow500099.lean:L3712. 2) (fin.-dim. semisimplicity."
+    - lean: Mathoverflow500099.finiteDimensional_shortExact_splits
+      type: corollary
+      source: "paper/mathoverflow_500099.pdf (Corollary 5.5)"
+      note: "Mathoverflow500099.lean:L3719. 2) (fin.-dim. extensions split."
+    - lean: Mathoverflow500099.finiteDimensional_indecomposable_iff
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 5.4)"
+      note: "Mathoverflow500099.lean:L3735. 3) (fin.-dim. indecomposable criterion."
+    - lean: Mathoverflow500099.finiteDimensional_indecomposable_unique
+      type: corollary
+      source: "paper/mathoverflow_500099.pdf (Corollary 5.5)"
+      note: "Mathoverflow500099.lean:L3754. 3) (uniqueness per dimension."
+    - lean: Mathoverflow500099.not_isStronglyUnbounded_shiftLeavitt
+      type: corollary
+      source: "paper/mathoverflow_500099.pdf (Corollary 5.5)"
+      note: "Mathoverflow500099.lean:L3775. 3) (not strongly unbounded."
+    - lean: Mathoverflow500099.not_isNoetherianRing_shiftLeavitt
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 6.1)"
+      note: "Mathoverflow500099.lean:L3949. Not left Noetherian."
+    - lean: Mathoverflow500099.not_isNoetherianRing_mop_shiftLeavitt
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 6.1)"
+      note: "Mathoverflow500099.lean:L3981. Not right Noetherian."
+    - lean: Mathoverflow500099.card_shiftLeavittRelSet
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 2.3)"
+      note: "Mathoverflow500099.lean:L4019. 1) (card R(P) = 12."
+    - lean: Mathoverflow500099.not_finiteDimensional_shiftLeavitt
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 6.2)"
+      note: "Mathoverflow500099.lean:L4155. 1) (infinite-dimensionality."
+    - lean: Mathoverflow500099.no_polynomial_identity_shiftLeavitt
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 6.2)"
+      note: "Mathoverflow500099.lean:L4172. 2) (no polynomial identity."
+    - lean: Mathoverflow500099.endCompositionSeries_treeModule
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 5.6)"
+      note: "Mathoverflow500099.lean:L4354. 1) (mathrm{endolen}(S_m) = 2^m - 1."
+    - lean: Mathoverflow500099.isEndofinite_iff_exists_specPoly_annihilate
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 5.6)"
+      note: "Mathoverflow500099.lean:L4473. 2) (full endofinite criterion."
+    - lean: Mathoverflow500099.two_pow_sub_one_le_endCompositionSeries_length
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 5.6)"
+      note: "Mathoverflow500099.lean:L4755. 3) (sharp bound 2^(t+1) - 1 <= L."
+    - lean: Mathoverflow500099.isSimpleModule_end_oreDivisionRing
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 6.3)"
+      note: "Mathoverflow500099.lean:L4911. 2) (mathrm{End}_A(Q)-simplicity."
+    - lean: Mathoverflow500099.exists_genericModule_of_leftOreDomain
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 6.3)"
+      note: "Mathoverflow500099.lean:L4932. 3) (left Ore generic module."
+    - lean: Mathoverflow500099.nonempty_leftOreSet_of_isNoetherian_domain
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 6.4)"
+      note: "Mathoverflow500099.lean:L4984. Goldie left Ore set."
+    - lean: Mathoverflow500099.exists_genericModule_of_isNoetherian_domain
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 6.4)"
+      note: "Mathoverflow500099.lean:L5066. Left Noeth. generic module."
+    - lean: Mathoverflow500099.exists_genericModule_of_commDomain
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 6.4)"
+      note: "Mathoverflow500099.lean:L5075. Comm. domain generic module."
+    - lean: Mathoverflow500099.isLocallyFiniteField_iff
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 7.1)"
+      note: "Mathoverflow500099.lean:L5094. 1) (locally finite criterion."
+    - lean: Mathoverflow500099.not_isLocallyFiniteField_of_charZero
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 7.1)"
+      note: "Mathoverflow500099.lean:L5214. 2) (char. zero not locally finite."
+    - lean: Mathoverflow500099.infinite_of_not_isLocallyFiniteField
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 7.1)"
+      note: "Mathoverflow500099.lean:L5225. 3) (non-locally-finite is infinite."
+    - lean: Mathoverflow500099.counterexample_shiftLeavitt
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 1.2)"
+      note: "Mathoverflow500099.lean:L5238. General A(P) counterexample."
+    - lean: Mathoverflow500099.counterexample_truncatedLeavitt
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 1.2)"
+      note: "Mathoverflow500099.lean:L5249. 1) (char.-zero counterexample."
+    - lean: Mathoverflow500099.counterexample_multTruncatedLeavitt
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 1.2)"
+      note: "Mathoverflow500099.lean:L5259. 2) (mult. counterexample."
+    - lean: Mathoverflow500099.exists_counterexample_of_not_locallyFinite
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 1.2)"
+      note: "Mathoverflow500099.lean:L5270. All non-locally-finite fields."
+    - lean: Mathoverflow500099.counterexample_ratFunc_zmod
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 1.2)"
+      note: "Mathoverflow500099.lean:L5299. 2) (counterexample over F_p(X)."
+    - lean: Mathoverflow500099.counterexample_algClosure_ratFunc_zmod
+      type: theorem
+      source: "paper/mathoverflow_500099.pdf (Theorem 1.2)"
+      note: "Mathoverflow500099.lean:L5317. 2) (counterexample over AlgClosure(F_p(X))."
+    - lean: Mathoverflow500099.not_main
+      type: corollary
+      source: "paper/mathoverflow_500099.pdf (Corollary 1.3)"
+      note: "Mathoverflow500099.lean:L5349. Universal disproof."

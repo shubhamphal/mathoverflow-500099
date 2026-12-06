@@ -1,0 +1,1170 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,enumitem,longtable}
+\usepackage[textwidth=6.1in,textheight=8.6in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\raggedbottom
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\leandecl}[1]{\texttt{#1}}
+\urlstyle{same}
+
+\begin{document}
+
+\title[Generic Modules over Finitely Presented Algebras]{Generic Modules over Finitely Presented Algebras\\of Infinite Representation Type}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 16G60; Secondary 16D70, 16S15}
+\keywords{Generic modules, endofinite modules, finitely presented algebras, infinite representation type, truncated Leavitt algebras, automatic semisimplicity, left Ore domains}
+
+\begin{abstract}
+We prove that over every non-locally-finite field $k$ of arbitrary characteristic (that is, every field of characteristic zero and every field of positive characteristic $p$ that is not algebraic over $\mathbb{F}_p$), there exists a finitely presented associative unital $k$-algebra $A$ with $5$ generators and $12$ relations that admits infinitely many pairwise non-isomorphic finite-dimensional indecomposable left $A$-modules yet admits no generic left $A$-module (no indecomposable left $A$-module of infinite dimension over $k$ and of finite length over its endomorphism ring). More generally, to every injective affine height shift $P = (\alpha, \beta, \sigma)$ over an arbitrary field $k$ (with $\alpha \in k^\times$, $\beta \in k$, and $\sigma : \mathbb{Z} \to k$ injective satisfying $\alpha \sigma(n) + \beta = \sigma(n + 1)$ for all $n \in \mathbb{Z}$) we associate a unified $5$-generator, $12$-relation affine-shift truncated Leavitt algebra $A(P)$, specializing to an integer-coefficient algebra $A_k$ in characteristic zero and to a multiplicative algebra $A_{k, \zeta}$ for any non-torsion unit $\zeta \in k^\times$. For every integer $m \ge 1$, the complete binary-tree space $S_m$ of dimension $2^m - 1$ carries a surjective algebra homomorphism $A(P) \to \mathrm{End}_k(S_m)$, making $S_m$ an absolutely simple left $A(P)$-module with $\mathrm{End}_{A(P)}(S_m) \cong k$ and exact endolength $2^m - 1$. Conversely, by combining a height-doubling dimension bound for simple right division-ring bimodules, Schur endomorphism control on $\mathrm{Hom}$-spaces along ascending endomorphism-socle filtrations, and inductive Jordan-block elimination, we prove that a left $A(P)$-module $M$ is endofinite if and only if it is annihilated by a spectral polynomial $P_N(z) = \prod_{j=0}^{N-1}(z - \sigma(-j))$ for some $N \ge 1$, with $N = \max(L, 1)$ whenever $M$ has an $\mathrm{End}_{A(P)}(M)$-composition series of length $L$. Every such module decomposes canonically as $M \cong \bigoplus_{t=0}^{N-1} S_{t+1} \otimes_k R_t(M)$, where $R_t(M)$ is the root space of height $-t$, and satisfies the sharp depth bound $2^{t+1} - 1 \le L$ whenever $R_t(M) \ne 0$. Consequently, every endofinite (and every finite-dimensional) left $A(P)$-module is semisimple, every indecomposable endofinite left $A(P)$-module is isomorphic to a unique $S_m$, no generic left $A(P)$-module exists, every short exact sequence of finite-dimensional left $A(P)$-modules splits, and $A(P)$ fails to be strongly unbounded. We also show that $A(P)$ is neither left nor right Noetherian and satisfies no nontrivial polynomial identity over $k$, and prove the complementary positive theorem that every infinite-dimensional left Ore domain (in particular, every infinite-dimensional left Noetherian domain or commutative domain) over any field admits a generic left module of endolength $1$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The problem and representation-theoretic background}
+
+Let $k$ be a field and let $A$ be an associative unital $k$-algebra. Throughout this paper, modules are unital left modules unless explicitly specified otherwise, and the endomorphism ring $E = \mathrm{End}_A(M)$ of a left $A$-module $M$ acts on $M$ on the left by evaluation, commuting with the $A$-action. Following Crawley-Boevey \cite{r4,r5}, a left $A$-module $M$ is called \emph{endofinite} if $M$ has finite composition length as a left $\mathrm{End}_A(M)$-module (its \emph{endolength}, denoted $\mathrm{endolen}_A(M)$), and \emph{generic} if $M$ is indecomposable, infinite-dimensional over $k$ (with respect to the scalar action induced by the unit map $k \to A$), and endofinite. We say that $A$ is \emph{finitely presented} over $k$ if there exist an integer $n \ge 0$, a surjective $k$-algebra homomorphism $\pi : k\langle x_1, \ldots, x_n \rangle \to A$ from the free associative unital $k$-algebra on $n$ generators, and a finite subset $R \subset k\langle x_1, \ldots, x_n \rangle$ such that $\ker \pi$ is the two-sided ideal generated by $R$. We say that $A$ has \emph{infinite representation type} if $A$ admits an infinite sequence of pairwise non-isomorphic finite-dimensional indecomposable left $A$-modules, and has \emph{strongly unbounded representation type} if there are infinitely many integers $d \ge 0$ for which $A$ admits infinitely many pairwise non-isomorphic indecomposable left $A$-modules of $k$-dimension $d$.
+
+For finite-dimensional algebras over an algebraically closed field $k$, generic modules control the passage from finite to infinite representation type \cite{r2,r4,r5,r10}. By the second Brauer--Thrall theorem, initiated by Ro\u{\i}ter's unboundedness theorem \cite{r15} and sharpened by Bautista \cite{r3}, every finite-dimensional $k$-algebra of infinite representation type over an algebraically closed field has strongly unbounded representation type. Building on the model-theoretic and Ziegler-spectral theory of pure-injective and endofinite modules developed by Prest \cite{r13,r14}, Herzog \cite{r7}, and Krause \cite{r9,r11}, Crawley-Boevey \cite{r4,r5} proved that over an algebraically closed field a finite-dimensional algebra has tame representation type if and only if its generic modules govern almost all indecomposables in each dimension, and established that every finite-dimensional algebra of strongly unbounded representation type over an algebraically closed field admits a generic module (see also Krause \cite{r10} for generic modules over Artin algebras). In particular, every finite-dimensional algebra of infinite representation type over an algebraically closed field admits a generic module.
+
+At the opposite, infinite-dimensional extreme, familiar finitely presented algebras of infinite representation type also carry generic modules: the polynomial ring $k[x_1, \ldots, x_n]$ ($n \ge 1$), the free algebra $k\langle x_1, x_2 \rangle$, Weyl algebras, and universal enveloping algebras of finite-dimensional Lie algebras all admit generic modules (such as fraction division rings in the commutative, Weyl, and enveloping-algebra cases, and universal skew fields of fractions for free algebras), while classical Leavitt algebras $L_k(1, n)$ ($n \ge 2$) \cite{r12} decompose every left module $M$ as $M^{\oplus n}$ over both $k$ and $\mathrm{End}_{L_k(1, n)}(M)$ and therefore admit no nonzero finite-dimensional or endofinite modules at all (failing infinite representation type), whereas finite-graph Leavitt path algebras \cite{r1} of infinite representation type contain cycles and in the no-exit-cycle regime admit rational generic modules over Laurent-polynomial corners. Motivated by this phenomenon across both finite-dimensional and classical infinite-dimensional algebras, kevkev1695 \cite{r8} posed in September 2025 the problem of determining whether every finitely presented associative unital algebra $A$ over an infinite field $k$ having infinitely many pairwise non-isomorphic finite-dimensional indecomposable modules must admit a generic module.
+
+\subsection{Main results}
+
+We resolve this problem in the negative over every non-locally-finite field $k$ of arbitrary characteristic, including every field of characteristic zero and every field of positive characteristic $p$ that is not algebraic over $\mathbb{F}_p$ (in particular, the rational function field $\mathbb{F}_p(X)$ and its algebraic closure $\overline{\mathbb{F}_p(X)}$ for every prime $p$). Recall that a field $k$ is called \emph{locally finite} if every unit $\zeta \in k^\times$ has finite multiplicative order; equivalently (Theorem~7.1), $\mathrm{char}\,k = p > 0$ and $k$ is algebraic over its prime subfield $\mathbb{F}_p$.
+
+Our construction places all characteristic-zero and positive-characteristic counterexamples into a single uniform family of $5$-generator, $12$-relation algebras. An \emph{affine height-shift datum} over a field $k$ is a triple $P = (\alpha, \beta, \sigma)$ consisting of a unit $\alpha \in k^\times$, a scalar $\beta \in k$, and an injective map $\sigma : \mathbb{Z} \to k$ satisfying
+
+\begin{equation}
+\alpha \sigma(n) + \beta = \sigma(n + 1) \qquad (n \in \mathbb{Z}).
+\tag{1}
+\end{equation}
+
+When $\mathrm{char}\,k = 0$, the \emph{additive datum} $P_{\mathrm{add}} = (1, 1, n \mapsto n \cdot 1_k)$ satisfies (1) with integer coefficients. Over any field $k$ containing a unit $\zeta \in k^\times$ of infinite multiplicative order, the \emph{multiplicative datum} $P_{\mathrm{mult}}(\zeta) = (\zeta, 0, n \mapsto \zeta^n)$ satisfies (1) without requiring any inverse generator for $z$. Given any affine height-shift datum $P = (\alpha, \beta, \sigma)$ over $k$, we define the \emph{affine-shift truncated Leavitt algebra}
+
+\begin{equation}
+A(P) = k\langle q_0, q_1, p_0, p_1, z \rangle / I(P),
+\tag{2}
+\end{equation}
+
+where $I(P)$ is the two-sided ideal generated by the twelve relations
+
+\begin{equation}
+p_0 q_1 = 0, \qquad p_1 q_0 = 0, \qquad p_0 q_0 = p_1 q_1,
+\tag{3}
+\end{equation}
+
+\begin{equation}
+q_0 p_0 q_0 = q_0, \qquad p_0 q_0 p_0 = p_0, \qquad q_1 p_1 q_1 = q_1, \qquad p_1 q_1 p_1 = p_1,
+\tag{4}
+\end{equation}
+
+\begin{equation}
+z q_0 = q_0(\alpha z + \beta), \qquad z q_1 = q_1(\alpha z + \beta),
+\tag{5}
+\end{equation}
+
+\begin{equation}
+z p_0 = p_0 \alpha^{-1}(z - \beta), \qquad z p_1 = p_1 \alpha^{-1}(z - \beta),
+\tag{6}
+\end{equation}
+
+\begin{equation}
+(z - \sigma(0))(1 - p_0 q_0) = 0.
+\tag{7}
+\end{equation}
+
+We write $A_k = A(P_{\mathrm{add}})$ when $\mathrm{char}\,k = 0$ (whose twelve defining relations have all coefficients in $\{-1, 0, 1\}$, with $\sigma(0) = 0$) and $A_{k, \zeta} = A(P_{\mathrm{mult}}(\zeta))$ for a non-torsion unit $\zeta \in k^\times$ (with $\sigma(0) = 1$). Note that in contrast to the classical Leavitt algebra $L_k(1, 2)$ \cite{r1,r12}, the relations (3)--(4) weaken $p_i q_i = 1$ to a \emph{common-domain partial-isometry} condition $p_0 q_0 = p_1 q_1 =: f$, creating a nonzero leaf idempotent $\ell = 1 - f$ whose $z$-eigenvalue is pinned to $\sigma(0)$ by (7), alongside the root idempotent $e = 1 - q_0 p_0 - q_1 p_1$.
+
+For each integer $m \ge 1$, let $\mathcal{T}_m$ be the set of finite binary words $w \in \{0, 1\}^*$ of length $|w| < m$, and let $S_m = k^{\mathcal{T}_m}$ be the $k$-vector space of dimension $|\mathcal{T}_m| = 2^m - 1$ with standard basis $\{\delta_w : w \in \mathcal{T}_m\}$, where $q_b$ prepends $b \in \{0, 1\}$ (killing leaves of length $m - 1$), $p_b$ strips an initial letter $b$ (killing the root $\varnothing$ and words starting with $1 - b$), and $z \delta_w = \sigma(|w| - (m - 1)) \delta_w$. For each integer $N \ge 0$, define the \emph{spectral polynomial}
+
+\begin{equation}
+P_N(z) = \prod_{j=0}^{N-1} (z - \sigma(-j)) \in A(P),
+\tag{8}
+\end{equation}
+
+and for any left $A(P)$-module $M$ and integer $t \ge 0$, define the \emph{root space of height $-t$} by
+
+\begin{equation}
+R_t(M) = \{x \in M : z x = \sigma(-t) x \text{ and } e x = x\}.
+\tag{9}
+\end{equation}
+
+Our first main theorem gives the complete representation theory of the endofinite and finite-dimensional left modules over $A(P)$.
+
+\begin{theorem}[Structure of endofinite and finite-dimensional modules over $A(P)$]
+Let $k$ be a field and let $P = (\alpha, \beta, \sigma)$ be an affine height-shift datum over $k$. The $k$-algebra $A(P)$ is finitely presented on $5$ generators and exactly $12$ distinct defining relations, and satisfies the following properties.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item (Binary-tree simple tower.) For every integer $m \ge 1$, the operators above define a surjective $k$-algebra homomorphism $\rho_m : A(P) \to \mathrm{End}_k(S_m)$ satisfying $\rho_m(q_w e p_{w'}) = E_{w, w'}$ for all $w, w' \in \mathcal{T}_m$. Consequently, $S_m$ is a simple and absolutely simple left $A(P)$-module of dimension $\dim_k S_m = 2^m - 1$, with $\mathrm{End}_{A(P)}(S_m) \cong k$ and exact endolength $\mathrm{endolen}_{A(P)}(S_m) = 2^m - 1$. For $m, n \ge 1$, one has $S_m \cong S_n$ as left $A(P)$-modules if and only if $m = n$; in particular, $A(P)$ has infinite representation type.
+\item (Spectral characterization of endofiniteness.) A left $A(P)$-module $M$ is endofinite if and only if there exists an integer $N \ge 0$ such that $P_N(z) M = 0$. More precisely, if $M$ admits an $\mathrm{End}_{A(P)}(M)$-composition series of length $L$, then $P_N(z) M = 0$ for $N = \max(L, 1)$, and every $t \ge 0$ with $R_t(M) \ne 0$ satisfies the sharp bound $2^{t+1} - 1 \le L$.
+\item (Canonical tree decomposition.) For every left $A(P)$-module $M$ and integer $N \ge 0$ with $P_N(z) M = 0$, the map sending $(g_t)_{0 \le t < N} \in \prod_{t=0}^{N-1} R_t(M)^{\mathcal{T}_{t+1}}$ to $\sum_{t=0}^{N-1} \sum_{w \in \mathcal{T}_{t+1}} q_w g_t(w)$ is an isomorphism of left $A(P)$-modules, identifying the $t$-th factor with $S_{t+1} \otimes_k R_t(M)$. Under this decomposition, $M$ admits an explicit $\mathrm{End}_{A(P)}(M)$-composition series of length $\sum_{0 \le t < N,\, R_t(M) \ne 0} (2^{t+1} - 1)$.
+\item (Automatic semisimplicity and classification of indecomposables.) Every endofinite left $A(P)$-module, and in particular every finite-dimensional left $A(P)$-module, is semisimple. A left $A(P)$-module $M$ is indecomposable and endofinite if and only if there exists $m \ge 1$ such that $M \cong S_m$, and the same classification holds for finite-dimensional indecomposable left $A(P)$-modules.
+\item (Absence of generic modules, extension splitting, and uniqueness per dimension.) No generic left module exists over the algebra $A(P)$. Every short exact sequence of finite-dimensional left $A(P)$-modules splits. Two finite-dimensional indecomposable left $A(P)$-modules of equal $k$-dimension are isomorphic, and $A(P)$ does not have strongly unbounded representation type.
+\end{enumerate}
+\end{theorem}
+
+Note that part 2 and part 3 characterize \emph{all} endofinite left $A(P)$-modules, including infinite-dimensional ones: for every cardinal $\kappa_t$ ($0 \le t < N$), the direct sum $\bigoplus_{t=0}^{N-1} S_{t+1}^{(\kappa_t)}$ is endofinite of exact endolength $\sum_{t : \kappa_t \ne 0} (2^{t+1} - 1)$ (because $\mathrm{End}_{A(P)}(S_{t+1}^{(\kappa_t)})$ acts transitively on nonzero vectors of $k^{(\kappa_t)}$), and every endofinite left $A(P)$-module arises uniquely in this way. Whenever an endofinite left $A(P)$-module $M$ is infinite-dimensional over $k$, some root space $R_t(M)$ has $\dim_k R_t(M) \ge 2$ (in fact infinite), forcing $M$ to decompose nontrivially and ruling out generic modules completely.
+
+Our second main theorem resolves the question of kevkev1695 \cite{r8} across all non-locally-finite fields of arbitrary characteristic.
+
+\begin{theorem}[Counterexamples over all non-locally-finite fields]
+A field $k$ is locally finite if and only if there exists a prime $p$ such that $\mathrm{char}\,k = p$ and $k$ is algebraic over $\mathbb{F}_p$. Every non-locally-finite field $k$ is infinite and admits a finitely presented associative unital $k$-algebra $A$ (with $5$ generators and $12$ relations) that has infinite representation type and admits no generic left $A$-module.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item If $\mathrm{char}\,k = 0$, the integer-coefficient algebra $A = A_k$ has these properties (including over $k = \mathbb{Q}$ and over every algebraically closed field of characteristic zero).
+\item If $\zeta \in k^\times$ is any unit of infinite multiplicative order, the algebra $A = A_{k, \zeta}$ has these properties. In particular, for every prime $p$, both the rational function field $k = \mathbb{F}_p(X)$ (with $\zeta = X$) and its algebraically closed extension $k = \overline{\mathbb{F}_p(X)}$ (with $\zeta$ the image of $X$) carry $5$-generator, $12$-relation counterexamples.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Negative answer to the universal generic-module problem]
+It is not true that every finitely presented associative unital algebra $A$ over an infinite field $k$ admitting infinitely many pairwise non-isomorphic finite-dimensional indecomposable left $A$-modules admits a generic left $A$-module.
+
+\end{corollary}
+
+Our third and fourth main theorems explain precisely which ring-theoretic hypotheses separate $A(P)$ from the classical families that do admit generic modules: $A(P)$ is necessarily non-Noetherian on both sides and satisfies no polynomial identity, whereas every infinite-dimensional left Ore domain (and hence every infinite-dimensional left Noetherian domain or commutative domain) over any field always possesses a generic left module of endolength $1$.
+
+\begin{theorem}[Forced non-Noetherianity and absence of polynomial identities]
+For every field $k$ and every affine height-shift datum $P$ over $k$, the algebra $A(P)$ is infinite-dimensional over $k$, is neither left Noetherian nor right Noetherian, and satisfies no nontrivial polynomial identity over $k$: if $f \in k\langle x_1, \ldots, x_r \rangle$ vanishes under every evaluation $(a_1, \ldots, a_r) \in A(P)^r$, then $f = 0$.
+
+\end{theorem}
+
+\begin{theorem}[Positive left Ore, left Noetherian, and commutative domain converse]
+Let $k$ be any field (of arbitrary characteristic) and let $A$ be an associative unital $k$-algebra which is a domain with $\neg\,\dim_k A < \infty$. If the multiplicative submonoid $A^\circ = A \setminus \{0\}$ satisfies the left Ore condition, then the left Ore division ring $Q = A[A^{\circ -1}]$ is a generic left $A$-module of endolength $1$ (in fact, a simple module over $\mathrm{End}_A(Q) \cong Q^{\mathrm{op}}$). In particular, every infinite-dimensional left Noetherian domain over $k$ and every infinite-dimensional commutative domain over $k$ admits a generic left module of endolength $1$.
+
+\end{theorem}
+
+Table~1 records the exact invariants of the first seven simple binary-tree modules $S_m$ over $A(P)$, and Table~2 contrasts the behavior of $A(P)$ with finite-dimensional algebras over algebraically closed fields and with infinite-dimensional left Ore domains.
+
+\begin{table}[ht]
+\centering
+\caption{Exact invariants of the simple binary-tree modules $S_m$ ($1 \le m \le 7$) over $A(P)$.}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Depth $m$ & $\dim_k S_m$ & $\dim_k \mathrm{End}_k(S_m)$ & $\mathrm{endolen}_{A(P)}(S_m)$ & Root wt. & Leaves $2^{m-1}$ & Min.~$N$ \\
+\midrule
+$1$ & $1$ & $1$ & $1$ & $\sigma(0)$ & $1$ & $1$ \\
+$2$ & $3$ & $9$ & $3$ & $\sigma(-1)$ & $2$ & $2$ \\
+$3$ & $7$ & $49$ & $7$ & $\sigma(-2)$ & $4$ & $3$ \\
+$4$ & $15$ & $225$ & $15$ & $\sigma(-3)$ & $8$ & $4$ \\
+$5$ & $31$ & $961$ & $31$ & $\sigma(-4)$ & $16$ & $5$ \\
+$6$ & $63$ & $3969$ & $63$ & $\sigma(-5)$ & $32$ & $6$ \\
+$7$ & $127$ & $16129$ & $127$ & $\sigma(-6)$ & $64$ & $7$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of representation-theoretic and ring-theoretic regimes over an algebraically closed non-locally-finite field $k$.}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Algebra class & Fin.\ pres. & L.\ Noeth. & PI & Str.\ unbdd. & F.-d.\ ss. & Generic mod. \\
+\midrule
+Fin.-dim.\ inf.\ rep. & Yes & Yes & Yes & Yes \cite{r3,r15} & Never & Yes \cite{r4,r5} \\
+Inf.-dim.\ L.\ Noeth.\ dom. & Varies & Yes & Varies & Varies & Varies & Yes (Thm.~1.5) \\
+Inf.-dim.\ comm.\ domain & Varies & Varies & Yes & Varies & Varies & Yes (Thm.~1.5) \\
+Truncated Leavitt $A(P)$ & Yes ($5$, $12$) & No (1.4) & No (1.4) & No (1.1) & Yes (1.1) & Never (1.1) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Relation to prior literature and open boundary case}
+
+\begin{remark}[Literature context and the locally finite infinite field boundary]
+The study of endofinite and generic modules originates in Crawley-Boevey \cite{r4,r5}, building on Auslander's theory of Artin algebras \cite{r2}, the Ro\u{\i}ter--Bautista solution of the second Brauer--Thrall conjecture \cite{r3,r15}, and the pure-injective and Ziegler-spectrum framework of Prest \cite{r13,r14}, Herzog \cite{r7}, and Krause \cite{r9,r10,r11}. Our generators $q_0, q_1, p_0, p_1$ modify Leavitt's universal non-IBN module-type relations \cite{r12} (see Abrams, Ara, and Siles Molina \cite{r1} for Leavitt path algebras) by replacing $p_i q_i = 1$ with the common-domain partial-isometry relations (3)--(4) and coupling them to the affine grading element $z$ via (5)--(7); Theorem~1.5 uses Goldie's left Ore argument for left Noetherian domains \cite{r6}. The failure of generic modules for $A(P)$ shows that neither Crawley-Boevey's existence theorem \cite{r4,r5} nor the second Brauer--Thrall theorem extends from finite-dimensional algebras to finitely presented algebras, even over $\mathbb{C}$ or $\overline{\mathbb{F}_p(X)}$: infinite-dimensionality allows finite-dimensional indecomposables to occur strictly at the lacunary dimensions $2^m - 1$ with vanishing self- and cross-extensions while keeping the entire endofinite subcategory locally finite and semisimple.
+
+The construction of $A(P)$ requires an injective affine orbit $\sigma : \mathbb{Z} \to k$, which exists if and only if $k$ is not locally finite: over a locally finite field $k$, every affine map $x \mapsto \alpha x + \beta$ ($\alpha \in k^\times$, $\beta \in k$) has finite orbits because $\alpha^r = 1$ for some $r \ge 1$ and $p \cdot 1_k = 0$. Consequently, the boundary case in which $k$ is an \emph{infinite} locally finite field (that is, an infinite algebraic extension of $\mathbb{F}_p$, such as the algebraic closure $\overline{\mathbb{F}_p}$) is not settled by the algebras $A(P)$ and remains open.
+
+\end{remark}
+
+\subsection{Proof strategy and organization}
+
+The central challenge is to prove that \emph{every} endofinite left $A(P)$-module $M$, with no a priori finite-dimensionality, grading, or $z$-locally-finite hypothesis whatsoever, is annihilated by $P_N(z)$ and decomposes into copies of $S_1, \ldots, S_N$. The argument proceeds in four self-contained steps.
+
+First, for a left $A(P)$-module $V$ equipped with a commuting left action of a division ring $D$ with $d = \dim_D V < \infty$ (applied to $D = \Delta^{\mathrm{op}}$ for a Schur endomorphism division ring $\Delta$), the operators $q_0, q_1$ inject any $z$-eigenspace $V(\sigma(n))$ into $V(\sigma(n + 1))$ with independent images whenever $n \ne 0$: the leaf relation (7) forces $\ell = 1 - p_0 q_0 = 0$ on $V(\sigma(n))$, hence $p_0 q_0 = p_1 q_1 = 1$ on $V(\sigma(n))$. This doubles the $D$-dimension at every upward step for $n \ge 1$, forcing $V(\sigma(n)) = 0$ for all $n \ge 1$, and also shows that $\ell$ cannot vanish identically on a nonzero $V$ (otherwise $q_0, q_1$ would embed $V \oplus V$ into $V$), producing a nonzero vector in $V(\sigma(0))$. Because the sum $\sum_{n \in \mathbb{Z}} V(\sigma(n))$ is stable under all five generators of $A(P)$ and under $D$, any simple $(A(P), D)$-bimodule $V$ of dimension $d \ge 1$ equals $\sum_{n \in \mathbb{Z}} V(\sigma(n))$; moreover, any nonzero vector in $V(\sigma(-j))$ ($j \ge 0$) generates $j + 1$ distinct nonzero eigenspaces $V(\sigma(-j)), \ldots, V(\sigma(0))$ under $1, q_0, \ldots, q_0^j$, forcing $j < d$. Thus $P_d(z) V = 0$ for every simple $(A(P), D)$-bimodule $V$ with $\dim_D V = d$, without passing to any algebraic closure of $k$, and induction on $\dim_D V$ gives $P_N(z)^d V = 0$ for every $(A(P), D)$-bimodule of dimension $d \le N$.
+
+Second, for an arbitrary endofinite left $A(P)$-module $M$ with $E = \mathrm{End}_{A(P)}(M)$ and an $E$-composition series of length $L$, $M$ itself is typically not a vector space over a division ring, because $E$ need not be a division ring or even semisimple. Instead, for every simple left $E$-module $S$, Schur's lemma makes $\Delta_S = \mathrm{End}_E(S)$ a division ring, and $\mathrm{Hom}_E(S, M)$ becomes an $(A(P), \Delta_S^{\mathrm{op}})$-bimodule whose right $\Delta_S^{\mathrm{op}}$-dimension is bounded by $L$ (combining Schur direct-sum injectivity with the Schreier refinement bound on strict submodule chains). Applying the bimodule theorem to $\mathrm{Hom}_E(S, M)$ shows that $P_L(z)^L$ annihilates the image of every $E$-linear map $S \to M$, and hence annihilates the entire $E$-socle $\mathrm{soc}_E(M)$, which is an $(A(P), E)$-subbimodule of $M$. Passing inductively to $M / \mathrm{soc}_E(M)$ strictly drops the $E$-composition length and yields $P_N(z)^{N^2} M = 0$ for $N = \max(L, 1)$.
+
+Third, Bezout primary decomposition splits any $P_N(z)^R$-annihilated module into generalized eigenspaces $M = \bigoplus_{j=0}^{N-1} M_{-j}^{(R)}$, where $M_n^{(R)} = \ker(z - \sigma(n))^R$. Crucially, $A(P)$ admits \emph{no nontrivial Jordan blocks}: for $x \in M_{-j}^{(R)}$, the leaf relation $(z - \sigma(0))\ell x = 0$ forces $\ell x = 0$ when $j \ge 1$ and $(z - \sigma(0))\ell x = 0$ when $j = 0$, while $x = \ell x + p_0(q_0 x)$ transports $(z - \sigma(-j)) x$ upward via $q_0$ into $M_{-(j-1)}^{(R)}$ (and into $M_1^{(R)} = 0$ when $j = 0$), proving by induction on $j$ that $(z - \sigma(-j)) x = 0$ and hence $P_N(z) M = 0$.
+
+Fourth, once $P_N(z) M = 0$, every $z$-eigenvector decomposes via $1 = e + q_0 p_0 + q_1 p_1$ into a root part in $\mathrm{im}(e)$ and downward images of strictly lower-height eigenvectors (terminating at height $-(N - 1)$ since $M_{-N} = 0$), establishing the canonical isomorphism $M \cong \bigoplus_{t=0}^{N-1} S_{t+1} \otimes_k R_t(M)$ and all remaining assertions of Theorem~1.1.
+
+The paper is organized as follows. Section~2 develops the algebra $A(P)$, its partial-isometry and shift calculus, and the exact relation count $|R(P)| = 12$. Section~3 constructs the binary-tree representations $S_m$ and proves matrix-unit surjectivity, absolute simplicity, and infinite representation type. Section~4 establishes spectral annihilation for division-ring bimodules and endofinite modules together with Jordan-block elimination. Section~5 proves the canonical tree decomposition, automatic semisimplicity, classification of indecomposables, absence of generic modules, extension splitting, exact endolengths, and the sharp depth bound. Section~6 proves two-sided non-Noetherianity, absence of polynomial identities, and the positive left Ore and left Noetherian domain converse. Section~7 proves the characterization of locally finite fields and derives Theorem~1.2 and Corollary~1.3. Section~8 summarizes the mechanized formalization and gives the declaration correspondence table.
+
+\section{Affine-Shift Truncated Leavitt Algebras}
+
+\subsection{Affine height-shift parameters}
+
+\begin{definition}[Affine height-shift data]
+Let $k$ be a field. An \emph{affine height-shift datum} over $k$ is a triple $P = (\alpha, \beta, \sigma)$ where $\alpha \in k^\times$, $\beta \in k$, and $\sigma : \mathbb{Z} \to k$ is an injective function such that $\alpha \sigma(n) + \beta = \sigma(n + 1)$ for all $n \in \mathbb{Z}$.
+
+From (1) evaluated at $n - 1$, every affine height-shift datum also satisfies the backward recurrence
+
+\begin{equation}
+\alpha^{-1}(\sigma(n) - \beta) = \sigma(n - 1) \qquad (n \in \mathbb{Z}),
+\tag{10}
+\end{equation}
+
+since $\alpha^{-1}(\sigma(n) - \beta) = \alpha^{-1}((\alpha \sigma(n - 1) + \beta) - \beta) = \sigma(n - 1)$, and by injectivity $\sigma(m) - \sigma(n) \ne 0$ whenever $m \ne n$ in $\mathbb{Z}$. Moreover, for every scalar $c \in k$,
+
+\begin{equation}
+\alpha c + \beta - \sigma(n + 1) = \alpha(c - \sigma(n)), \qquad \alpha^{-1}(c - \beta) - \sigma(n - 1) = \alpha^{-1}(c - \sigma(n)).
+\tag{11}
+\end{equation}
+
+Two canonical examples cover all non-locally-finite fields:
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item \emph{Additive datum in characteristic zero.} If $\mathrm{char}\,k = 0$, define $P_{\mathrm{add}}(k) = (1, 1, \sigma_{\mathrm{add}})$ with $\sigma_{\mathrm{add}}(n) = n \cdot 1_k$. Injectivity of $\mathbb{Z} \to k$ holds because $\mathrm{char}\,k = 0$, and $1 \cdot (n \cdot 1_k) + 1 = (n + 1) \cdot 1_k$.
+\item \emph{Multiplicative datum in arbitrary characteristic.} If $k$ is any field and $\zeta \in k^\times$ is not of finite multiplicative order, define $P_{\mathrm{mult}}(\zeta) = (\zeta, 0, \sigma_{\mathrm{mult}})$ with $\sigma_{\mathrm{mult}}(n) = \zeta^n \in k$ for $n \in \mathbb{Z}$. Then $\zeta \cdot \zeta^n + 0 = \zeta^{n+1}$, and if $\zeta^m = \zeta^n$ with $m \ne n$ (say $m < n$), then $\zeta^{n - m} = 1$ with $n - m \ge 1$, contradicting the assumption that $\zeta$ does not have finite order.
+\end{enumerate}
+\end{definition}
+
+\subsection{Presentation, universal property, and exact relation count}
+
+\begin{definition}[Shift-Leavitt tuples and the algebra $A(P)$]
+Let $P = (\alpha, \beta, \sigma)$ be an affine height-shift datum over a field $k$, and let $B$ be an associative unital $k$-algebra. A quintuple $(Q_0, Q_1, P_0, P_1, Z) \in B^5$ is called a \emph{$P$-shift-Leavitt tuple} in $B$ if it satisfies the twelve identities obtained from (3)--(7) by substituting $(q_0, q_1, p_0, p_1, z) \mapsto (Q_0, Q_1, P_0, P_1, Z)$ (identifying scalars $c \in k$ with $c \cdot 1_B$).
+
+Let $F = k\langle X_0, X_1, X_2, X_3, X_4 \rangle$ be the free associative unital $k$-algebra on $\mathrm{Fin}\,5$, corresponding to $(q_0, q_1, p_0, p_1, z)$, and define $r_0, \ldots, r_{11} \in F$ by
+
+\begin{equation}
+\begin{aligned}
+r_0 &= X_2 X_1, & r_1 &= X_3 X_0, \\
+r_2 &= X_2 X_0 - X_3 X_1, & r_3 &= X_0 X_2 X_0 - X_0, \\
+r_4 &= X_2 X_0 X_2 - X_2, & r_5 &= X_1 X_3 X_1 - X_1, \\
+r_6 &= X_3 X_1 X_3 - X_3, & r_7 &= X_4 X_0 - X_0(\alpha X_4 + \beta), \\
+r_8 &= X_4 X_1 - X_1(\alpha X_4 + \beta), & r_9 &= X_4 X_2 - X_2 \alpha^{-1}(X_4 - \beta), \\
+r_{10} &= X_4 X_3 - X_3 \alpha^{-1}(X_4 - \beta), & r_{11} &= (X_4 - \sigma(0))(1 - X_2 X_0).
+\end{aligned}
+\tag{12}
+\end{equation}
+
+Let $R(P) = \{r_0, \ldots, r_{11}\} \subset F$, let $I(P) = (R(P)) \triangleleft F$ be the two-sided ideal generated by $R(P)$, and let $A(P) = F / I(P)$ with canonical quotient homomorphism $\pi_P : F \to A(P)$ and generators $q_0 = \pi_P(X_0)$, $q_1 = \pi_P(X_1)$, $p_0 = \pi_P(X_2)$, $p_1 = \pi_P(X_3)$, $z = \pi_P(X_4)$. We set $A_k = A(P_{\mathrm{add}}(k))$ for $\mathrm{char}\,k = 0$ and $A_{k, \zeta} = A(P_{\mathrm{mult}}(\zeta))$ for a non-torsion unit $\zeta \in k^\times$.
+
+\end{definition}
+
+\begin{theorem}[Finite presentation, universal property, and exact relation count]
+Let $P = (\alpha, \beta, \sigma)$ be an affine height-shift datum over a field $k$.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item The quotient map $\pi_P : F \to A(P)$ is surjective with $\ker \pi_P = I(P) = (R(P))$, so $A(P)$ is finitely presented over $k$ on $5$ generators and $|R(P)| = 12$ distinct defining relations.
+\item The quintuple $(q_0, q_1, p_0, p_1, z)$ is a $P$-shift-Leavitt tuple in $A(P)$. For every associative unital $k$-algebra $B$ and every $P$-shift-Leavitt tuple $T = (Q_0, Q_1, P_0, P_1, Z)$ in $B$, there exists a unique $k$-algebra homomorphism $\Phi_T : A(P) \to B$ sending $(q_0, q_1, p_0, p_1, z)$ to $(Q_0, Q_1, P_0, P_1, Z)$.
+\item As a $k$-algebra, $A(P)$ is generated by $\{q_0, q_1, p_0, p_1, z\}$: any subset of $A(P)$ containing $k \cdot 1_{A(P)}$ and $\{q_0, q_1, p_0, p_1, z\}$ and closed under addition and multiplication equals $A(P)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Surjectivity of $\pi_P$ and the equality $\ker \pi_P = I(P)$ hold by definition of the ring congruence quotient $F / I(P)$, since $x \in \ker \pi_P$ if and only if $x - 0 \in I(P)$. Each $r_i$ ($0 \le i \le 11$) lies in $R(P) \subset I(P)$, so $\pi_P(r_i) = 0$, giving the twelve relations (3)--(7) in $A(P)$. Given a $P$-shift-Leavitt tuple $T$ in $B$, the universal property of $F$ gives a unique $k$-algebra homomorphism $\widetilde{\Phi}_T : F \to B$ mapping $(X_0, X_1, X_2, X_3, X_4)$ to $T$. Its kernel $\ker \widetilde{\Phi}_T$ is a two-sided ideal containing $R(P)$ by the tuple axioms, hence contains $I(P)$, so $\widetilde{\Phi}_T$ descends to a $k$-algebra homomorphism $\Phi_T : A(P) \to B$ taking the required values on the five generators. Since $F$ is generated over $k$ by $X_0, \ldots, X_4$ and $\pi_P$ is surjective, structural induction on $F$ establishes part 3 and the uniqueness of $\Phi_T$.
+
+To prove $|R(P)| = 12$, it suffices to show that $r_0, \ldots, r_{11}$ are pairwise distinct in $F$. Identify $F$ via its canonical $k$-algebra isomorphism $F \xrightarrow{\sim} k[\mathcal{M}_5]$ with the monoid algebra of the free monoid $\mathcal{M}_5 = \{X_0, X_1, X_2, X_3, X_4\}^*$, and for each word $u \in \mathcal{M}_5$ let $\mathrm{coeff}_u : F \to k$ extract the coefficient of $u$ (which is $k$-linear and maps each monomial $X_{i_1} \dots X_{i_s}$ to $1$ if $X_{i_1} \dots X_{i_s} = u$ and to $0$ otherwise). Define twelve distinguishing monomials $u_0, \ldots, u_{11} \in \mathcal{M}_5$ of lengths $2$ and $3$ by
+
+\begin{equation*}
+\begin{aligned}
+u_0 &= X_2 X_1, & u_1 &= X_3 X_0, & u_2 &= X_3 X_1, & u_3 &= X_0 X_2 X_0, \\
+u_4 &= X_2 X_0 X_2, & u_5 &= X_1 X_3 X_1, & u_6 &= X_3 X_1 X_3, & u_7 &= X_4 X_0, \\
+u_8 &= X_4 X_1, & u_9 &= X_4 X_2, & u_{10} &= X_4 X_3, & u_{11} &= X_4 X_2 X_0.
+\end{aligned}
+\end{equation*}
+
+Expanding each $r_i$ in (12) into a linear combination of distinct words in $\mathcal{M}_5$ (noting that $r_7 = X_4 X_0 - \alpha X_0 X_4 - \beta X_0$ has words $X_4 X_0, X_0 X_4, X_0$; similarly for $r_8, r_9, r_{10}$; and $r_{11} = X_4 - X_4 X_2 X_0 - \sigma(0) + \sigma(0) X_2 X_0$ has words $X_4, X_4 X_2 X_0, \varnothing, X_2 X_0$), one has $\mathrm{coeff}_{u_i}(r_i) = -1$ for $i \in \{2, 11\}$, $\mathrm{coeff}_{u_i}(r_i) = 1$ for all $i \in \{0, \ldots, 11\} \setminus \{2, 11\}$, and $\mathrm{coeff}_{u_i}(r_j) = 0$ whenever $j \ne i$ (in particular, $X_2 X_0$ appears in both $r_2$ and $r_{11}$, whereas $u_2 = X_3 X_1$ appears only in $r_2$ and $u_{11} = X_4 X_2 X_0$ appears only in $r_{11}$). Since $1 \ne 0$ and $-1 \ne 0$ in $k$, $\mathrm{coeff}_{u_i}(r_i) \ne \mathrm{coeff}_{u_i}(r_j)$ for all $i \ne j$, so $r_0, \ldots, r_{11}$ are pairwise distinct and $|R(P)| = 12$.
+
+\end{proof}
+
+\subsection{Idempotent, word, and spectral-shift calculus in \texorpdfstring{$A(P)$}{A(P)}}
+
+Write $q_b$ and $p_b$ for $b \in \{0, 1\}$, and define the \emph{internal idempotent} $f = p_0 q_0$, the \emph{leaf idempotent} $\ell = 1 - f = 1 - p_0 q_0$, and the \emph{root idempotent} $e = 1 - q_0 p_0 - q_1 p_1$ in $A(P)$. For any binary word $w = b_1 b_2 \dots b_r \in \{0, 1\}^*$, define inductively
+
+\begin{equation}
+q_\varnothing = 1, \quad q_{b w} = q_b q_w, \qquad p_\varnothing = 1, \quad p_{b w} = p_w p_b,
+\tag{13}
+\end{equation}
+
+so that $p_w$ reverses the order of letters relative to $q_w$. Note that $P_N(z) = \mathrm{ev}_z(\widetilde{P}_N)$, where $\widetilde{P}_N(T) = \prod_{j=0}^{N-1}(T - \sigma(-j)) \in k[T]$; in particular, all factors of $P_N(z)$ and all polynomials in $z$ commute pairwise, and if $N_1 \le N_2$ and $R_1 \le R_2$ then $P_{N_1}(z)^{R_1}$ divides $P_{N_2}(z)^{R_2}$ in the commutative subalgebra $k[z] \subset A(P)$ (so $P_{N_1}(z)^{R_1} x = 0$ implies $P_{N_2}(z)^{R_2} x = 0$).
+
+\begin{proposition}[Fundamental identities in $A(P)$]
+Let $P = (\alpha, \beta, \sigma)$ be an affine height-shift datum over $k$. The following identities hold in $A(P)$ for all $b, b' \in \{0, 1\}$, $w \in \{0, 1\}^*$, and $n \in \mathbb{Z}$.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item (Partial-isometry and orthogonality relations.) One has $p_b q_b = f$, $p_b q_{b'} = 0$ for $b \ne b'$, $q_b f = q_b$, $f p_b = p_b$, $q_b \ell = 0$, and $\ell p_b = 0$. The elements $q_0 p_0$, $q_1 p_1$, $f$, $\ell$, and $e$ are all idempotents, with $(q_b p_b)(q_{b'} p_{b'}) = 0$ for $b \ne b'$, $e q_b = 0$, and $p_b e = 0$.
+\item (Commutation of $z$ with idempotents.) One has $z f = f z$, $z \ell = \ell z$, $z(q_b p_b) = (q_b p_b) z$, and $z e = e z$.
+\item (Linear and iterated shift laws.) One has
+\begin{equation}
+(z - \sigma(n + 1)) q_b = \alpha q_b (z - \sigma(n)), \qquad (z - \sigma(n - 1)) p_b = \alpha^{-1} p_b (z - \sigma(n)),
+\tag{14}
+\end{equation}
+
+\end{enumerate}
+and consequently, for every integer $r \ge 0$, every left $A(P)$-module $M$, and every $x \in M$,
+
+\begin{equation}
+(z - \sigma(n))^r x = 0 \implies (z - \sigma(n + 1))^r (q_b x) = 0 \quad \text{and} \quad (z - \sigma(n - 1))^r (p_b x) = 0.
+\tag{15}
+\end{equation}
+
+In particular, if $z x = \sigma(n) x$, then $z(q_w x) = \sigma(n + |w|) q_w x$ and $z(p_w x) = \sigma(n - |w|) p_w x$, and $(z - \sigma(0))\ell x = 0$ for every $x \in M$.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item (Leaf vanishing off $\sigma(0)$ and word retraction.) If $z x = \sigma(n) x$ with $n \ne 0$, then $\ell x = 0$ and $p_b q_b x = x$. Hence, if $z x = \sigma(-t) x$ for an integer $t \ge 0$ and $w \in \{0, 1\}^*$ satisfies $|w| \le t$, then $p_w q_w x = x$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By (3)--(4), $p_0 q_0 = p_1 q_1 = f$, $p_b q_{b'} = 0$ for $b \ne b'$, $q_b f = q_b p_b q_b = q_b$, and $f p_b = p_b q_b p_b = p_b$. Hence $q_b \ell = q_b - q_b f = 0$ and $\ell p_b = p_b - f p_b = 0$. Moreover, $f^2 = p_0(q_0 f) = p_0 q_0 = f$, so $\ell^2 = (1 - f)^2 = 1 - f = \ell$; $(q_b p_b)^2 = (q_b p_b q_b) p_b = q_b p_b$; and for $b \ne b'$, $(q_b p_b)(q_{b'} p_{b'}) = q_b(p_b q_{b'}) p_{b'} = 0$. Therefore $(q_0 p_0 + q_1 p_1)^2 = q_0 p_0 + q_1 p_1$, so $e = 1 - (q_0 p_0 + q_1 p_1)$ is idempotent; $e q_b = q_b - q_b p_b q_b - q_{1-b}(p_{1-b} q_b) = q_b - q_b - 0 = 0$; and $p_b e = p_b - p_b q_b p_b - (p_b q_{1-b}) p_{1-b} = p_b - p_b - 0 = 0$.
+
+(2) Using (5) and (6) in succession,
+
+\begin{equation*}
+z(q_b p_b) = q_b(\alpha z + \beta) p_b = q_b(\alpha p_b \alpha^{-1}(z - \beta) + \beta p_b) = q_b p_b((z - \beta) + \beta) = (q_b p_b) z,
+\end{equation*}
+
+and similarly
+
+\begin{equation*}
+z f = z(p_0 q_0) = p_0 \alpha^{-1}(z - \beta) q_0 = p_0 \alpha^{-1}(q_0(\alpha z + \beta) - \beta q_0) = p_0 q_0 z = f z.
+\end{equation*}
+
+Since $z$ commutes with $1$, it follows that $z \ell = \ell z$ and $z e = e z$.
+
+(3) By (5) and (1), $(z - \sigma(n + 1)) q_b = q_b(\alpha z + \beta - \sigma(n + 1)) = \alpha q_b(z - \sigma(n))$. By (6) and (10), $(z - \sigma(n - 1)) p_b = p_b(\alpha^{-1}(z - \beta) - \sigma(n - 1)) = \alpha^{-1} p_b(z - \sigma(n))$. Induction on $r$ gives $(z - \sigma(n + 1))^r q_b = \alpha^r q_b(z - \sigma(n))^r$ and $(z - \sigma(n - 1))^r p_b = \alpha^{-r} p_b(z - \sigma(n))^r$, yielding (15). Taking $r = 1$ and inducting on $w$ yields the word shift formulas, and $(z - \sigma(0))\ell = 0$ is (7).
+
+(4) Suppose $z x = \sigma(n) x$ with $n \ne 0$. Then $z(\ell x) = \ell(z x) = \sigma(n)\ell x$, whereas $(z - \sigma(0))\ell x = 0$ gives $z(\ell x) = \sigma(0)\ell x$. Subtracting yields $(\sigma(n) - \sigma(0))\ell x = 0$. Since $\sigma$ is injective and $n \ne 0$, the scalar $\sigma(n) - \sigma(0)$ is nonzero in the field $k$, so $\ell x = 0$ and $p_b q_b x = f x = x - \ell x = x$. If $z x = \sigma(-t) x$ with $t \ge 0$, we prove $p_w q_w x = x$ by induction on $w$ for $|w| \le t$. For $w = \varnothing$ this is immediate. For $w = b w'$ with $|w'| + 1 \le t$, the induction hypothesis gives $p_{w'} q_{w'} x = x$, while $z(q_{w'} x) = \sigma(-t + |w'|) q_{w'} x$ with $-t + |w'| \le -1 < 0$; hence $p_b q_b(q_{w'} x) = q_{w'} x$, so $p_{b w'} q_{b w'} x = p_{w'}(p_b q_b(q_{w'} x)) = p_{w'} q_{w'} x = x$.
+
+\end{proof}
+
+\section{Complete Binary-Tree Modules and Infinite Representation Type}
+
+\begin{definition}[Complete binary-tree nodes and spaces]
+For each integer $m \ge 0$, define the finite set of binary-tree nodes of depth less than $m$ by
+
+\begin{equation}
+\mathcal{T}_m = \{w \in \{0, 1\}^* : |w| < m\},
+\tag{16}
+\end{equation}
+
+and let $S_m = k^{\mathcal{T}_m}$ be the $k$-vector space of functions $\mathcal{T}_m \to k$, with standard basis $\{\delta_w : w \in \mathcal{T}_m\}$ defined by $\delta_w(u) = 1$ if $u = w$ and $\delta_w(u) = 0$ otherwise.
+
+\end{definition}
+
+\begin{proposition}[Cardinality and dimension of $S_m$]
+For every integer $m \ge 0$, $\mathcal{T}_m$ is finite of cardinality $|\mathcal{T}_m| = 2^m - 1$, and $\dim_k S_m = 2^m - 1$.
+
+\end{proposition}
+
+\begin{proof}
+Mapping a word $w = b_0 \dots b_{r-1} \in \mathcal{T}_m$ to the pair $(r, i \mapsto b_i)$ gives an explicit bijection $\mathcal{T}_m \xrightarrow{\sim} \bigsqcup_{r=0}^{m-1} (\mathrm{Fin}\,r \to \{0, 1\})$, with inverse taking $(r, \varphi)$ to the list $(\varphi(0), \ldots, \varphi(r - 1))$ of length $r < m$. Taking cardinalities and inducting on $m$ yields $|\mathcal{T}_0| = 0 = 2^0 - 1$ and $|\mathcal{T}_{m+1}| = |\mathcal{T}_m| + 2^m = (2^m - 1) + 2^m = 2^{m+1} - 1$ (since $2^m \ge 1$). Therefore $\dim_k S_m = \dim_k(k^{\mathcal{T}_m}) = |\mathcal{T}_m| = 2^m - 1$.
+\end{proof}
+
+\begin{definition}[Binary-tree operators and representation $\rho_m$]
+Fix an affine height-shift datum $P = (\alpha, \beta, \sigma)$ over $k$ and an integer $m \ge 0$. For each $b \in \{0, 1\}$, define $k$-linear operators $Q_b, P_b, Z \in \mathrm{End}_k(S_m)$ on $h \in S_m$ and $u \in \mathcal{T}_m$ by
+
+\begin{equation}
+(Q_b h)(u) = \begin{cases} h(w) & \text{if } u = b w, \\ 0 & \text{otherwise,} \end{cases} \qquad (P_b h)(u) = \begin{cases} h(b u) & \text{if } |u| + 1 < m, \\ 0 & \text{if } |u| + 1 \ge m, \end{cases}
+\tag{17}
+\end{equation}
+
+\begin{equation}
+(Z h)(u) = \sigma(|u| - (m - 1)) h(u).
+\tag{18}
+\end{equation}
+
+\end{definition}
+
+\begin{lemma}[Verification of the defining relations and basis action]
+For every $m \ge 0$, the quintuple $(Q_0, Q_1, P_0, P_1, Z)$ is a $P$-shift-Leavitt tuple in $\mathrm{End}_k(S_m)$, inducing a $k$-algebra homomorphism $\rho_m : A(P) \to \mathrm{End}_k(S_m)$ whose action on the standard basis $\{\delta_w : w \in \mathcal{T}_m\}$ is given by:
+
+\begin{equation}
+\rho_m(q_b)\delta_w = \begin{cases} \delta_{b w} & \text{if } |w| + 1 < m, \\ 0 & \text{if } |w| + 1 \ge m, \end{cases} \qquad \rho_m(p_b)\delta_w = \begin{cases} \delta_{w'} & \text{if } w = b w', \\ 0 & \text{otherwise,} \end{cases}
+\tag{19}
+\end{equation}
+
+\begin{equation}
+\rho_m(e)\delta_w = \begin{cases} \delta_\varnothing & \text{if } w = \varnothing, \\ 0 & \text{if } w \ne \varnothing, \end{cases} \qquad \rho_m(z)\delta_w = \sigma(|w| - (m - 1))\delta_w,
+\tag{20}
+\end{equation}
+
+and hence, for all $u, w \in \mathcal{T}_m$ (when $m \ge 1$),
+
+\begin{equation}
+\rho_m(q_u)\delta_\varnothing = \delta_u, \qquad \rho_m(p_u)\delta_w = \begin{cases} \delta_{w'} & \text{if } w = u w', \\ 0 & \text{otherwise,} \end{cases} \qquad \rho_m(e p_u)\delta_w = \begin{cases} \delta_\varnothing & \text{if } w = u, \\ 0 & \text{if } w \ne u. \end{cases}
+\tag{21}
+\end{equation}
+
+\end{lemma}
+
+\begin{proof}
+Let $h \in S_m$ and $u \in \mathcal{T}_m$. For $b \ne b'$, $(P_b Q_{b'} h)(u)$ equals $(Q_{b'} h)(b u) = 0$ if $|u| + 1 < m$ (since the head of $b u$ is $b \ne b'$) and $0$ otherwise, so $P_0 Q_1 = P_1 Q_0 = 0$. For any $b \in \{0, 1\}$,
+
+\begin{equation*}
+(P_b Q_b h)(u) = \begin{cases} (Q_b h)(b u) = h(u) & \text{if } |u| + 1 < m, \\ 0 & \text{if } |u| + 1 \ge m, \end{cases}
+\end{equation*}
+
+which is independent of $b$, proving $P_0 Q_0 = P_1 Q_1$. From this formula, if $u = b w$ (with $|w| + 1 = |u| < m$), then $(Q_b P_b Q_b h)(b w) = (P_b Q_b h)(w) = h(w) = (Q_b h)(b w)$, while on all other $u$ both sides vanish, so $Q_b P_b Q_b = Q_b$; likewise, if $|u| + 1 < m$ then $(P_b Q_b P_b h)(u) = (P_b h)(u)$ and if $|u| + 1 \ge m$ both sides vanish, so $P_b Q_b P_b = P_b$.
+
+For the height-shift relations, evaluate $(Z Q_b h)(u)$ and $(Q_b(\alpha Z + \beta) h)(u)$: if $u$ does not start with $b$, both vanish; if $u = b w$, then $|u| = |w| + 1$ and by (1),
+
+\begin{equation*}
+(Z Q_b h)(b w) = \sigma(|w| + 1 - (m - 1)) h(w) = (\alpha \sigma(|w| - (m - 1)) + \beta) h(w) = (Q_b(\alpha Z + \beta) h)(b w).
+\end{equation*}
+
+Similarly, if $|u| + 1 \ge m$ then $(Z P_b h)(u) = 0 = (P_b \alpha^{-1}(Z - \beta) h)(u)$, while if $|u| + 1 < m$ then $|b u| = |u| + 1$ and by (10),
+
+\begin{equation*}
+(P_b \alpha^{-1}(Z - \beta) h)(u) = \alpha^{-1}(\sigma(|u| + 1 - (m - 1)) - \beta) h(b u) = \sigma(|u| - (m - 1)) h(b u) = (Z P_b h)(u).
+\end{equation*}
+
+Finally, $((1 - P_0 Q_0) h)(u)$ vanishes when $|u| + 1 < m$, and when $|u| + 1 \ge m$ we have $|u| = m - 1$ (since $|u| < m$), so $((Z - \sigma(0))(1 - P_0 Q_0) h)(u) = (\sigma(0) - \sigma(0)) h(u) = 0$. Thus Theorem~2.3(2) yields $\rho_m : A(P) \to \mathrm{End}_k(S_m)$.
+
+Evaluating (17)--(18) on $h = \delta_w$ immediately yields (19) and the second formula in (20). For $\rho_m(e)\delta_w = \delta_w - \rho_m(q_0)\rho_m(p_0)\delta_w - \rho_m(q_1)\rho_m(p_1)\delta_w$: if $w = \varnothing$ both $\rho_m(p_b)\delta_\varnothing = 0$, leaving $\delta_\varnothing$; if $w = b w'$, then $|w'| + 1 = |w| < m$, so $\rho_m(q_b)\rho_m(p_b)\delta_{b w'} = \delta_{b w'}$ while $\rho_m(p_{1-b})\delta_{b w'} = 0$, leaving $0$. Inducting on $u \in \mathcal{T}_m$ gives $\rho_m(q_u)\delta_\varnothing = \delta_u$ (as $u = b u'$ implies $|u'| + 1 = |u| < m$) and the prefix-stripping formula for $\rho_m(p_u)\delta_w$ (since $\rho_m(p_{b u'}) = \rho_m(p_{u'})\rho_m(p_b)$). Applying $\rho_m(e)$ retains $\delta_{w'}$ precisely when $w' = \varnothing$, i.e., $w = u$, establishing (21).
+
+\end{proof}
+
+\begin{example}[Explicit matrices on $S_1$ and $S_2$]
+For $m = 1$, $\mathcal{T}_1 = \{\varnothing\}$, $\dim_k S_1 = 1$, and $\rho_1(q_0) = \rho_1(q_1) = \rho_1(p_0) = \rho_1(p_1) = 0$, $\rho_1(z) = \sigma(0)$, $\rho_1(e) = \rho_1(\ell) = 1$. For $m = 2$, ordering $\mathcal{T}_2 = (\varnothing, 0, 1)$ gives $\dim_k S_2 = 3$ and
+
+\begin{equation*}
+\rho_2(q_0) = E_{0, \varnothing}, \quad \rho_2(q_1) = E_{1, \varnothing}, \quad \rho_2(p_0) = E_{\varnothing, 0}, \quad \rho_2(p_1) = E_{\varnothing, 1},
+\end{equation*}
+
+\begin{equation*}
+\rho_2(z) = \mathrm{diag}(\sigma(-1), \sigma(0), \sigma(0)), \quad \rho_2(f) = \rho_2(e) = E_{\varnothing, \varnothing}, \quad \rho_2(\ell) = E_{0, 0} + E_{1, 1},
+\end{equation*}
+
+and the nine elements $q_w e p_{w'}$ ($w, w' \in \{\varnothing, 0, 1\}$) map to the nine matrix units $E_{w, w'}$ of $M_3(k)$.
+
+\end{example}
+
+\begin{theorem}[Matrix-unit surjectivity, absolute simplicity, and infinite representation type]
+Let $P$ be an affine height-shift datum over $k$. For every integer $m \ge 1$, endow $S_m$ with the left $A(P)$-module structure $a \cdot h = \rho_m(a) h$.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item For all $u, v, w \in \mathcal{T}_m$, $\rho_m(q_u e p_v)\delta_w = \delta_u$ if $w = v$ and $0$ if $w \ne v$.
+\item The $k$-algebra homomorphism $\rho_m : A(P) \to \mathrm{End}_k(S_m)$ is surjective.
+\item The left $A(P)$-module $S_m$ is simple, finite-dimensional over $k$ of dimension $2^m - 1$, and absolutely simple: the scalar map $c \mapsto c \cdot \mathrm{id}_{S_m}$ is a $k$-algebra isomorphism $k \xrightarrow{\sim} \mathrm{End}_{A(P)}(S_m)$. In particular, $S_m$ is indecomposable.
+\item For integers $m, n \ge 1$, there exists a left $A(P)$-module isomorphism $S_m \cong S_n$ if and only if $m = n$. Hence the sequence $i \mapsto S_{i+1}$ ($i \ge 0$) consists of pairwise non-isomorphic finite-dimensional indecomposable left $A(P)$-modules, so $A(P)$ has infinite representation type.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Combine $\rho_m(e p_v)\delta_w = \delta_{v, w}\delta_\varnothing$ and $\rho_m(q_u)\delta_\varnothing = \delta_u$ from (21).
+
+(2) Let $T \in \mathrm{End}_k(S_m)$, and set
+
+\begin{equation*}
+a = \sum_{u \in \mathcal{T}_m} \sum_{v \in \mathcal{T}_m} (T\delta_v)(u)\, q_u e p_v \in A(P).
+\end{equation*}
+
+For every $w \in \mathcal{T}_m$, part 1 gives $\rho_m(a)\delta_w = \sum_{u \in \mathcal{T}_m} (T\delta_w)(u)\delta_u = T\delta_w$. Since every $h \in S_m$ equals $\sum_{w \in \mathcal{T}_m} h(w)\delta_w$, linearity gives $\rho_m(a) = T$.
+
+(3) Since $m \ge 1$, $\varnothing \in \mathcal{T}_m$ and $\delta_\varnothing \ne 0$, so $S_m$ is nontrivial. Let $U \le S_m$ be any nonzero $A(P)$-submodule, and pick $0 \ne g \in U$, say $g(u_0) \ne 0$. For any $h \in S_m$, the map $T \in \mathrm{End}_k(S_m)$ defined by $T(g') = g(u_0)^{-1} g'(u_0) h$ is $k$-linear and satisfies $T(g) = h$. By part 2, $T = \rho_m(a)$ for some $a \in A(P)$, so $h = a \cdot g \in U$. Thus $U = S_m$ and $S_m$ is simple.
+
+Now let $\varphi \in \mathrm{End}_{A(P)}(S_m)$, and set $c = (\varphi(\delta_\varnothing))(\varnothing) \in k$. Given any $h \in S_m$, define $T_h \in \mathrm{End}_k(S_m)$ by $T_h(g) = g(\varnothing) h$, and pick $a \in A(P)$ with $\rho_m(a) = T_h$ by part 2. Then $a \cdot \delta_\varnothing = T_h(\delta_\varnothing) = h$, so
+
+\begin{equation*}
+\varphi(h) = \varphi(a \cdot \delta_\varnothing) = a \cdot \varphi(\delta_\varnothing) = T_h(\varphi(\delta_\varnothing)) = (\varphi(\delta_\varnothing))(\varnothing) h = c h.
+\end{equation*}
+
+Hence the unital $k$-algebra map $k \to \mathrm{End}_{A(P)}(S_m)$, $c \mapsto c \cdot \mathrm{id}_{S_m}$, is surjective; it is injective because $(c \cdot \mathrm{id}_{S_m})(\delta_\varnothing)(\varnothing) = c$. For any idempotent $\eta \in \mathrm{End}_{A(P)}(S_m)$, writing $\eta = c \cdot \mathrm{id}_{S_m}$ gives $c^2 = c$ in the field $k$, hence $c = 0$ or $c = 1$, so $\eta = 0$ or $\eta = 1$. Thus $S_m$ is indecomposable.
+
+(4) Any $A(P)$-linear isomorphism $S_m \xrightarrow{\sim} S_n$ is also $k$-linear (by restriction of scalars along $k \to A(P)$), hence implies $2^m - 1 = \dim_k S_m = \dim_k S_n = 2^n - 1$, i.e., $2^m = 2^n$ (as $2^m, 2^n \ge 1$), so $m = n$. Applying this to $M_i = S_{i+1}$ shows that $A(P)$ has infinite representation type.
+
+\end{proof}
+
+\section{Spectral Annihilation of Endofinite Modules}
+
+\subsection{Division-ring bimodules and the height-doubling bound}
+
+Let $D$ be a division ring and let $V$ be a left $A(P)$-module equipped with a commuting left $D$-module structure (equivalently, a right $D^{\mathrm{op}}$-module structure, as arises below for $D = \Delta^{\mathrm{op}}$). For each $c \in k$, define the $z$-eigenspace
+
+\begin{equation}
+V(c) = \{v \in V : z v = c v\},
+\tag{22}
+\end{equation}
+
+which is a $D$-subspace of $V$ because $D$ commutes with $A(P)$.
+
+\begin{lemma}[Independence and cardinality bound for $z$-eigenspaces]
+Let $V$ be a left $A(P)$-module with a commuting finite-dimensional left $D$-vector space structure ($D$ a division ring).
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item For pairwise distinct scalars $c_1, \ldots, c_r \in k$, the $D$-subspaces $V(c_1), \ldots, V(c_r)$ are independent: if $v_i \in V(c_i)$ satisfy $\sum_{i=1}^r v_i = 0$, then $v_i = 0$ for all $i$.
+\item For every finite subset $J \subset k$ such that $V(c) \ne 0$ for all $c \in J$, one has $|J| \le \dim_D V$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) We induct on $r$. The case $r = 0$ is vacuous. Suppose $\sum_{i=1}^{r+1} v_i = 0$ with $v_i \in V(c_i)$. Applying $z$ gives $\sum_{i=1}^{r+1} c_i v_i = 0$, and subtracting $c_{r+1} \sum_{i=1}^{r+1} v_i = 0$ yields $\sum_{i=1}^r (c_i - c_{r+1}) v_i = 0$. Since $(c_i - c_{r+1}) v_i \in V(c_i)$, the induction hypothesis gives $(c_i - c_{r+1}) v_i = 0$ for all $1 \le i \le r$. As $c_i \ne c_{r+1}$ in $k$, each $v_i = 0$ ($1 \le i \le r$), and then $v_{r+1} = 0$ from the original sum.
+
+(2) Enumerate $J = \{c_1, \ldots, c_r\}$ and select $0 \ne v_i \in V(c_i)$ for each $i$. If $d_1, \ldots, d_r \in D$ satisfy $\sum_{i=1}^r d_i v_i = 0$, then $d_i v_i \in V(c_i)$, so part 1 yields $d_i v_i = 0$ and hence $d_i = 0$ (since $D$ is a division ring and $v_i \ne 0$). Thus $v_1, \ldots, v_r$ are $D$-linearly independent in $V$, giving $|J| = r \le \dim_D V$.
+
+\end{proof}
+
+\begin{lemma}[Spectral annihilation of simple bimodules via height doubling]
+Let $D$ be a division ring and let $V$ be a nonzero left $A(P)$-module with a commuting finite-dimensional left $D$-module structure of dimension $d = \dim_D V \ge 1$. Assume that $V$ is simple as an $(A(P), D)$-bimodule, meaning that $0$ and $V$ are the only subsets of $V$ closed under addition, $A(P)$-action, and $D$-action. Then $P_d(z) v = 0$ for every $v \in V$.
+
+\end{lemma}
+
+\begin{proof}
+First observe that $V(\sigma(0)) \ne 0$. Indeed, suppose toward a contradiction that $\ell v = 0$ for all $v \in V$. Then $p_0 q_0 v = p_1 q_1 v = v$ and $p_0 q_1 v = p_1 q_0 v = 0$ for every $v \in V$. Pick a $D$-basis $u_1, \ldots, u_d$ of $V$ (with $d \ge 1$). Then the $2 d$ vectors $q_0 u_1, \ldots, q_0 u_d, q_1 u_1, \ldots, q_1 u_d$ are $D$-linearly independent in $V$: if $\sum_{i=1}^d d_i (q_0 u_i) + \sum_{i=1}^d d'_i (q_1 u_i) = 0$, applying $p_0$ (which commutes with $D$) gives $\sum_{i=1}^d d_i u_i = 0$ so all $d_i = 0$, and applying $p_1$ gives $\sum_{i=1}^d d'_i u_i = 0$ so all $d'_i = 0$. This yields $2 d \le \dim_D V = d$, contradicting $d \ge 1$. Hence there exists $v \in V$ with $\ell v \ne 0$; by Proposition~2.4(3), $(z - \sigma(0))(\ell v) = 0$, so $0 \ne \ell v \in V(\sigma(0))$.
+
+Next consider the $(A(P), D)$-subbimodule
+
+\begin{equation*}
+U = \sum_{n \in \mathbb{Z}} V(\sigma(n)) \le V.
+\end{equation*}
+
+To see that $U$ is closed under $A(P)$, it suffices by Theorem~2.3(3) to check closure under scalars in $k$ (immediate since $k$ commutes with $z$) and under $q_0, q_1, p_0, p_1, z$: for $v \in V(\sigma(n))$, Proposition~2.4(3) places $q_b v \in V(\sigma(n + 1))$, $p_b v \in V(\sigma(n - 1))$, and $z v = \sigma(n) v \in V(\sigma(n))$. Clearly $U$ is also a $D$-subspace of $V$, and $U \ne 0$ because $V(\sigma(0)) \ne 0$. By simplicity of $V$, we obtain $U = V$.
+
+We now determine which summands $V(\sigma(n))$ can be nonzero:
+
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Case $n \ge 1$: $V(\sigma(n)) = 0$ for all $n \ge 1$.} For every $n \ge 1$, the $D$-subspace $V(\sigma(n))$ is finite-dimensional. For any $v \in V(\sigma(n))$, Proposition~2.4(4) gives $p_b q_b v = v$ (since $n \ne 0$), while $p_b q_{1-b} v = 0$ and $q_b v \in V(\sigma(n + 1))$. Therefore the $D$-linear map $V(\sigma(n)) \oplus V(\sigma(n)) \to V(\sigma(n + 1))$, $(v_0, v_1) \mapsto q_0 v_0 + q_1 v_1$, is injective (with left inverse $y \mapsto (p_0 y, p_1 y)$), so
+\begin{equation}
+2 \dim_D V(\sigma(n)) \le \dim_D V(\sigma(n + 1)) \qquad (n \ge 1).
+\tag{23}
+\end{equation}
+
+\end{itemize}
+If $\dim_D V(\sigma(n_0)) \ge 1$ for some $n_0 \ge 1$, induction on $s \ge 0$ using (23) gives $\dim_D V(\sigma(n_0 + s)) \ge 2^s$ for all $s \ge 0$; choosing $s = d$ gives $2^d \le \dim_D V(\sigma(n_0 + d)) \le d$, impossible since $2^d > d$. Thus $V(\sigma(n)) = 0$ for all $n \ge 1$.
+
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Case $n = -j$ with $j \ge d$: $V(\sigma(-j)) = 0$ for all $j \ge d$.} Suppose $0 \ne v \in V(\sigma(-j))$ with $j \ge 0$. For every $0 \le r \le j$, set $v_r = q_0^r v$. By Proposition~2.4(3)--(4), $v_r \in V(\sigma(-(j - r)))$ and $p_0^r v_r = v \ne 0$, so $v_r \ne 0$. Thus $V(\sigma(-i)) \ne 0$ for all $i \in \{0, 1, \ldots, j\}$. Since $\sigma$ is injective, the set $J = \{\sigma(-i) : 0 \le i \le j\}$ has cardinality $j + 1$, so Lemma~4.1(2) yields $j + 1 \le d$, i.e., $j < d$.
+\end{itemize}
+Combining the two cases, $V(\sigma(n)) = 0$ unless $n = -j$ with $0 \le j < d$. For $0 \le j < d$ and $v \in V(\sigma(-j))$, the factor $z - \sigma(-j)$ of the commuting product $P_d(z) = \prod_{i=0}^{d-1}(z - \sigma(-i))$ annihilates $v$, so $P_d(z) v = 0$. Since $V = U = \sum_{n \in \mathbb{Z}} V(\sigma(n))$, it follows that $P_d(z) V = 0$.
+
+\end{proof}
+
+\begin{theorem}[Spectral-power annihilation of finite-dimensional bimodules over a division ring]
+Let $D$ be a division ring and let $V$ be a left $A(P)$-module with a commuting finite-dimensional left $D$-module structure of dimension $d = \dim_D V$. For every integer $N \ge d$, one has $P_N(z)^d v = 0$ for all $v \in V$.
+
+\end{theorem}
+
+\begin{proof}
+We proceed by strong induction on $d = \dim_D V$. If $d = 0$, then $V = 0$ and the statement is immediate. Suppose $d \ge 1$ and $N \ge d$. Consider the nonempty family of nonzero $(A(P), D)$-subbimodules $W \le V$ (viewed as $D$-subspaces of $V$ closed under the $A(P)$-action), and choose one, $W_0$, of minimum positive $D$-dimension $d_0 = \dim_D W_0$ (so $1 \le d_0 \le d$). Then $W_0$ is simple as an $(A(P), D)$-bimodule: any nonzero $(A(P), D)$-subbimodule $W' \le W_0$ satisfies $1 \le \dim_D W' \le \dim_D W_0 = d_0$, hence $\dim_D W' = \dim_D W_0$ and $W' = W_0$. By Lemma~4.2, $P_{d_0}(z) W_0 = 0$; since $d_0 \le d \le N$, $P_{d_0}(z)$ divides $P_N(z)$, so $P_N(z) W_0 = 0$.
+
+Form the quotient bimodule $V / W_0$, which inherits commuting left actions of $A(P)$ and $D$ of dimension $\dim_D(V / W_0) = d - d_0 < d$ (so $d - d_0 \le N$). By the induction hypothesis we have $P_N(z)^{d - d_0}(V / W_0) = 0$, so that $P_N(z)^{d - d_0} v \in W_0$ for every $v \in V$. Applying $P_N(z)$ once more yields $P_N(z)^{d - d_0 + 1} v = 0$; since $d - d_0 + 1 \le d$, multiplying by $P_N(z)^{d_0 - 1}$ gives $P_N(z)^d v = 0$.
+
+\end{proof}
+
+\subsection{Schur \texorpdfstring{$\mathrm{Hom}$}{Hom}-space control and ascending \texorpdfstring{$E$}{E}-socle induction}
+
+We now pass from a division ring $D$ to an arbitrary ring $E$ commuting with $A(P)$ (specifically $E = \mathrm{End}_{A(P)}(M)$) on a module $M$ possessing a finite $E$-composition series
+
+\begin{equation}
+0 = C_0 \lessdot C_1 \lessdot \dots \lessdot C_L = M,
+\tag{24}
+\end{equation}
+
+where $X \lessdot Y$ denotes the covering relation in the submodule lattice of $M$ ($X < Y$ with no $E$-submodule strictly between $X$ and $Y$). We first record the elementary Schreier chain bound and Schur injectivity lemma.
+
+\begin{lemma}[Strict chain bound]
+Let $E$ be a ring and let $M$ be a left $E$-module with a composition series (24) of length $L$. For every strictly increasing chain of $E$-submodules $W_0 < W_1 < \dots < W_r$ in $M$, one has $r \le L$.
+
+\end{lemma}
+
+\begin{proof}
+Define $\tau : \{0, \ldots, r\} \to \{0, \ldots, L - 1\}$ by letting $\tau(t)$ (for $0 \le t < r$) be the smallest index $s \in \{0, \ldots, L - 1\}$ such that $W_{t+1} \cap C_{s+1} \not\le W_t$ (such an $s$ exists because $C_L = M$ and $W_{t+1} \not\le W_t$, and $s \ge 0$ satisfies $W_{t+1} \cap C_s \le W_t$ since $C_0 = 0 \le W_t$). It suffices to prove that $\tau : \{0, \ldots, r - 1\} \to \{0, \ldots, L - 1\}$ is injective. Suppose $0 \le t_1 < t_2 < r$ and $\tau(t_1) = \tau(t_2) = s$. Since $W_{t_1 + 1} \le W_{t_2}$, we have the inclusions
+
+\begin{equation*}
+C_s \le C_s + (W_{t_1 + 1} \cap C_{s+1}) \le C_s + (W_{t_2} \cap C_{s+1}) \le C_{s+1}.
+\end{equation*}
+
+Because $W_{t_1 + 1} \cap C_{s+1} \not\le W_{t_1}$ while $W_{t_1 + 1} \cap C_s \le W_{t_1}$, we have $W_{t_1 + 1} \cap C_{s+1} \not\le C_s$, so $C_s < C_s + (W_{t_1 + 1} \cap C_{s+1})$. Since $C_s \lessdot C_{s+1}$, this forces $C_s + (W_{t_2} \cap C_{s+1}) = C_{s+1}$. Intersecting with $W_{t_2 + 1}$ via the modular law (if $x \in W_{t_2 + 1} \cap C_{s+1}$, write $x = c + w$ with $c \in C_s$ and $w \in W_{t_2} \cap C_{s+1} \le W_{t_2 + 1}$; then $c = x - w \in W_{t_2 + 1} \cap C_s \le W_{t_2}$ by minimality of $s = \tau(t_2)$, so $x = c + w \in W_{t_2}$) yields $W_{t_2 + 1} \cap C_{s+1} \le W_{t_2}$, contradicting the definition of $\tau(t_2)$. Hence $\tau$ is injective and $r \le L$.
+
+\end{proof}
+
+\begin{lemma}[Schur injectivity and $\mathrm{Hom}$-space dimension bound]
+Let $E$ be a ring, let $S$ be a simple left $E$-module with division ring of endomorphisms $\Delta = \mathrm{End}_E(S)$, and let $M$ be a left $E$-module. Endow $\mathrm{Hom}_E(S, M)$ with the left $\Delta^{\mathrm{op}}$-vector space structure $\mathrm{op}(\delta) \cdot \varphi = \varphi \circ \delta$.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item If $\varphi_1, \ldots, \varphi_r \in \mathrm{Hom}_E(S, M)$ are $\Delta^{\mathrm{op}}$-linearly independent, then the direct-sum map $\Phi : S^r \to M$, $(x_1, \ldots, x_r) \mapsto \sum_{i=1}^r \varphi_i(x_i)$, is injective.
+\item If $M$ admits an $E$-composition series (24) of length $L$, then $\mathrm{Hom}_E(S, M)$ is finite-dimensional over $\Delta^{\mathrm{op}}$ with $\dim_{\Delta^{\mathrm{op}}} \mathrm{Hom}_E(S, M) \le L$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Recall first that $\Delta = \mathrm{End}_E(S)$ is a division ring by Schur's lemma: any nonzero $\delta \in \Delta$ has $\ker \delta = 0$ (since $\ker \delta \ne S$) and $\mathrm{im}\,\delta = S$ (since $\mathrm{im}\,\delta \ne 0$), hence is bijective with $E$-linear inverse. We prove part 1 by induction on $r$. The case $r = 0$ is trivial. Assume the result for $r$, and let $\varphi_1, \ldots, \varphi_{r+1}$ be $\Delta^{\mathrm{op}}$-linearly independent; write $\Phi_0 : S^r \to M$ for the initial direct-sum map, which is injective by the induction hypothesis. Suppose toward a contradiction that $\Phi : S^{r+1} \to M$ is not injective, and pick $0 \ne (x_1, \ldots, x_{r+1}) \in \ker \Phi$. Then $x_{r+1} \ne 0$ (otherwise $(x_1, \ldots, x_r) \in \ker \Phi_0 = 0$), and $\varphi_{r+1}(x_{r+1}) = -\sum_{i=1}^r \varphi_i(x_i) \in \mathrm{im}\,\Phi_0$. Thus the $E$-submodule $U = \varphi_{r+1}^{-1}(\mathrm{im}\,\Phi_0) \le S$ is nonzero (as $x_{r+1} \in U$), hence $U = S$ by simplicity of $S$. For every $x \in S$, there therefore exists a unique $g(x) = (\delta_1(x), \ldots, \delta_r(x)) \in S^r$ such that $\Phi_0(g(x)) = \varphi_{r+1}(x)$. Injectivity and $E$-linearity of $\Phi_0$ force $g : S \to S^r$ to be $E$-linear, so each $\delta_i \in \mathrm{End}_E(S) = \Delta$ and $\sum_{i=1}^r \mathrm{op}(\delta_i) \cdot \varphi_i - \varphi_{r+1} = 0$ in $\mathrm{Hom}_E(S, M)$, contradicting $\Delta^{\mathrm{op}}$-linear independence.
+
+(2) Let $\varphi_1, \ldots, \varphi_r \in \mathrm{Hom}_E(S, M)$ be $\Delta^{\mathrm{op}}$-linearly independent, and pick $0 \ne x_0 \in S$. The $E$-submodules $W_j = \sum_{i=1}^j \mathrm{im}\,\varphi_i$ ($0 \le j \le r$) form a strictly increasing chain: if $W_{j-1} = W_j$, then $\varphi_j(x_0) = \sum_{i=1}^{j-1} \varphi_i(u_i)$ for some $u_1, \ldots, u_{j-1} \in S$, contradicting injectivity of $\Phi$ in part 1 (since $x_0 \ne 0$). Lemma~4.4 yields $r \le L$. Thus no $\Delta^{\mathrm{op}}$-linearly independent family in $\mathrm{Hom}_E(S, M)$ has size greater than $L$, so extending the empty family greedily terminates in at most $L$ steps at a $\Delta^{\mathrm{op}}$-basis of size at most $L$.
+
+\end{proof}
+
+\begin{theorem}[Spectral-power annihilation from a commuting composition series]
+Let $P$ be an affine height-shift datum over $k$, let $E$ be a ring, and let $M$ be a module carrying commuting left actions of $A(P)$ and $E$. If $M$ admits an $E$-composition series (24) of length $L$, then setting $N = \max(L, 1)$, one has
+
+\begin{equation}
+P_N(z)^{N^2} x = 0 \qquad (x \in M).
+\tag{25}
+\end{equation}
+
+\end{theorem}
+
+\begin{proof}
+We first show that for every simple left $E$-module $S$ and every $\varphi \in \mathrm{Hom}_E(S, M)$, one has $P_L(z)^L \varphi(s) = 0$ for all $s \in S$. Endow $V = \mathrm{Hom}_E(S, M)$ with the left $A(P)$-module structure $(a \cdot \psi)(s) = a \cdot \psi(s)$ (well-defined because $A(P)$ commutes with $E$) and the left $D$-module structure of Lemma~4.5 for the division ring $D = \mathrm{End}_E(S)^{\mathrm{op}}$. These two actions commute because $(a \cdot (\psi \circ \delta))(s) = a \cdot \psi(\delta(s)) = ((a \cdot \psi) \circ \delta)(s)$. By Lemma~4.5(2), $d = \dim_D V \le L$. Applying Theorem~4.3 with $N = L \ge d$ yields $P_L(z)^d \varphi = 0$, hence $P_L(z)^L \varphi = 0$ and $(P_L(z)^L \varphi)(s) = P_L(z)^L \varphi(s) = 0$.
+
+We now prove (25) by strong induction on $L$. If $L = 0$, then $M = C_0 = 0$ and (25) is trivial. Assume $L \ge 1$, so $N = L$. Consider the $E$-socle
+
+\begin{equation*}
+\mathrm{soc}_E(M) = \sum \{T \le_E M : T \text{ is a simple left } E\text{-module}\}.
+\end{equation*}
+
+First, $\mathrm{soc}_E(M) \ne 0$: since $L \ge 1$, the first step $0 = C_0 \lessdot C_1$ of (24) shows that $C_1$ is a simple left $E$-module, so $0 < C_1 \le \mathrm{soc}_E(M)$. Second, $P_L(z)^L$ annihilates $\mathrm{soc}_E(M)$: the set $\{y \in M : P_L(z)^L y = 0\}$ is an $E$-submodule of $M$ (as $E$ commutes with $A(P)$), and for every simple $E$-submodule $T \le M$ with inclusion $\iota_T : T \hookrightarrow M$, the first paragraph gives $P_L(z)^L y = P_L(z)^L \iota_T(y) = 0$ for all $y \in T$. Third, $\mathrm{soc}_E(M)$ is closed under the left $A(P)$-action: for each $a \in A(P)$ and simple $E$-submodule $T \le M$, the map $f_a : T \to M$, $u \mapsto a u$, is $E$-linear; by simplicity of $T$, either $\ker f_a = T$ (so $a T = 0 \le \mathrm{soc}_E(M)$) or $\ker f_a = 0$ (so $a T = \mathrm{im}\,f_a \cong T$ is a simple $E$-submodule of $M$, hence $a T \le \mathrm{soc}_E(M)$).
+
+If $\mathrm{soc}_E(M) = M$, then $P_L(z)^L M = 0$, and multiplying by $P_L(z)^{L^2 - L}$ gives $P_L(z)^{L^2} M = 0$. Otherwise $\mathrm{soc}_E(M) < M$. The quotient $\overline{M} = M / \mathrm{soc}_E(M)$ inherits commuting left $A(P)$- and $E$-actions. Let $\pi : M \to \overline{M}$ be the canonical projection; the images $\pi(C_0) \le \pi(C_1) \le \dots \le \pi(C_L) = \overline{M}$ satisfy at each step either $\pi(C_s) = \pi(C_{s+1})$ or $\pi(C_s) \lessdot \pi(C_{s+1})$ (if $\pi(C_s) < \overline{U} < \pi(C_{s+1})$, then $C_s < C_{s+1} \cap \pi^{-1}(\overline{U}) < C_{s+1}$, contradicting $C_s \lessdot C_{s+1}$), and for $s = 0$ we have $\pi(C_0) = \pi(C_1) = 0$ because $C_1 \le \mathrm{soc}_E(M)$. Removing duplicate steps produces an $E$-composition series for $\overline{M}$ of length $L' \le L - 1$. Set $N' = \max(L', 1) \le L$ (if $L = 1$ then $L' = 0$, contradicting $\mathrm{soc}_E(M) < M$, so $L \ge 2$ and $N' \le L - 1$). By the induction hypothesis, $P_{N'}(z)^{(N')^2} \overline{M} = 0$, hence $P_L(z)^{(L - 1)^2} \overline{M} = 0$, meaning $P_L(z)^{(L - 1)^2} x \in \mathrm{soc}_E(M)$ for all $x \in M$. Applying $P_L(z)^L$ yields $P_L(z)^{(L - 1)^2 + L} x = 0$. Since $L \ge 2$, we have $(L - 1)^2 + L = L^2 - L + 1 \le L^2$, so $P_L(z)^{L^2} x = 0$.
+
+\end{proof}
+
+\subsection{Primary decomposition and automatic Jordan-block elimination}
+
+\begin{lemma}[Outside-spectrum vanishing and generalized-eigenspace decomposition]
+Let $P$ be an affine height-shift datum over $k$, let $M$ be a left $A(P)$-module, and let $N, R \ge 0$ be integers such that $P_N(z)^R x = 0$ for all $x \in M$.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item If $n \in \mathbb{Z}$ satisfies $n \ne -j$ for all $0 \le j < N$, and $x \in M$ satisfies $(z - \sigma(n))^R x = 0$, then $x = 0$.
+\item Every $x \in M$ admits a decomposition $x = \sum_{j=0}^{N-1} y_j$ with $(z - \sigma(-j))^R y_j = 0$ for all $0 \le j < N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The polynomials $g_1(T) = (T - \sigma(n))^R$ and $g_2(T) = \widetilde{P}_N(T)^R = \prod_{j=0}^{N-1}(T - \sigma(-j))^R$ in the Euclidean domain $k[T]$ are coprime: for each $0 \le j < N$, $\sigma(n) - \sigma(-j) \ne 0$ by injectivity of $\sigma$, so $T - \sigma(n)$ and $T - \sigma(-j)$ are coprime (as $(T - \sigma(-j)) - (T - \sigma(n)) = \sigma(n) - \sigma(-j) \in k^\times$), and coprimality is preserved under finite products and powers. Hence there exist $u_1, u_2 \in k[T]$ with $u_1 g_1 + u_2 g_2 = 1$. Evaluating at $z \in A(P)$ and applying to $x$ yields $x = u_1(z)(z - \sigma(n))^R x + u_2(z) P_N(z)^R x = 0$.
+
+(2) More generally, if $f_0, \ldots, f_{N-1} \in k[T]$ are pairwise coprime and $(\prod_{j=0}^{N-1} f_j(z)) x = 0$, then $x = \sum_{j=0}^{N-1} y_j$ with $f_j(z) y_j = 0$ by induction on $N$: for $N = 0$ we have $1 \cdot x = 0$; for $N + 1$, since $f_N$ is coprime to $h = \prod_{j=0}^{N-1} f_j$, choose $u, v \in k[T]$ with $u f_N + v h = 1$, giving $x = v(z) h(z) x + u(z) f_N(z) x$ with $f_N(z)(v(z) h(z) x) = v(z)(f_N(z) h(z) x) = 0$ and $h(z)(u(z) f_N(z) x) = u(z)(f_N(z) h(z) x) = 0$, and apply the induction hypothesis to $u(z) f_N(z) x$. Applying this to $f_j(T) = (T - \sigma(-j))^R$ (pairwise coprime because $\sigma$ is injective) yields part 2.
+
+\end{proof}
+
+\begin{theorem}[Automatic Jordan-block elimination]
+Let $P$ be an affine height-shift datum over $k$, let $M$ be a left $A(P)$-module, and let $N, R \ge 0$ be integers such that $P_N(z)^R x = 0$ for all $x \in M$. Then $P_N(z) x = 0$ for all $x \in M$.
+
+\end{theorem}
+
+\begin{proof}
+We first show by induction on $j \ge 0$ that for every $x \in M$,
+
+\begin{equation}
+(z - \sigma(-j))^R x = 0 \implies (z - \sigma(-j)) x = 0.
+\tag{26}
+\end{equation}
+
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Base case $j = 0$.} Suppose $(z - \sigma(0))^R x = 0$. Write $x = \ell x + f x = \ell x + p_0(q_0 x)$. By Proposition~2.4(3), $(z - \sigma(1))^R(q_0 x) = 0$. Since $1 \ne -i$ for all $0 \le i < N$, Lemma~4.7(1) yields $q_0 x = 0$. Hence $x = \ell x$, so $(z - \sigma(0)) x = (z - \sigma(0))\ell x = 0$ by (7).
+\item \emph{Inductive step $j \to j + 1$.} Suppose $(z - \sigma(-(j + 1)))^R x = 0$. First, we claim $\ell x = 0$. Set $y = \ell x$. Since $z$ commutes with $\ell$, we have $(z - \sigma(-(j + 1)))^R y = 0$, whereas $(z - \sigma(0)) y = 0$ gives $z y = \sigma(0) y$. Inducting on $t$ yields $(z - \sigma(-(j + 1)))^t y = (\sigma(0) - \sigma(-(j + 1)))^t y$, so $(\sigma(0) - \sigma(-(j + 1)))^R y = 0$. Since $\sigma(0) \ne \sigma(-(j + 1))$, this scalar is nonzero in $k$, giving $y = \ell x = 0$. Therefore $x = f x = p_0(q_0 x)$. Now Proposition~2.4(3) gives $(z - \sigma(-j))^R(q_0 x) = 0$, so by the induction hypothesis $(z - \sigma(-j))(q_0 x) = 0$. Applying (14) at $n = -j$ yields
+\begin{equation*}
+(z - \sigma(-(j + 1))) x = (z - \sigma(-j - 1)) p_0(q_0 x) = \alpha^{-1} p_0(z - \sigma(-j))(q_0 x) = 0,
+\end{equation*}
+
+\end{itemize}
+completing the induction for (26).
+
+Now let $x \in M$, and decompose $x = \sum_{j=0}^{N-1} y_j$ with $(z - \sigma(-j))^R y_j = 0$ by Lemma~4.7(2). By (26), $(z - \sigma(-j)) y_j = 0$ for each $0 \le j < N$. Since $z - \sigma(-j)$ divides $P_N(z)$ in $k[z]$, we have $P_N(z) y_j = 0$ for each $j$, and therefore $P_N(z) x = \sum_{j=0}^{N-1} P_N(z) y_j = 0$.
+
+\end{proof}
+
+\begin{corollary}[Spectral annihilation of endofinite left $A(P)$-modules]
+Let $P$ be an affine height-shift datum over $k$ and let $M$ be an endofinite left $A(P)$-module. Then there exists an integer $N \ge 1$ such that $P_N(z) x = 0$ for all $x \in M$; specifically, $N = \max(L, 1)$ suffices whenever $M$ has an $\mathrm{End}_{A(P)}(M)$-composition series of length $L$.
+
+\end{corollary}
+
+\begin{proof}
+Endofiniteness means that $M$ is both Noetherian and Artinian over $E = \mathrm{End}_{A(P)}(M)$, hence admits a finite $E$-composition series of some length $L \ge 0$ (constructed greedily using Artinianity to choose a minimal submodule strictly above each term and Noetherianity to terminate at $M$). Setting $N = \max(L, 1) \ge 1$, Theorem~4.6 gives $P_N(z)^{N^2} M = 0$, and Theorem~4.8 reduces the exponent to $1$, giving $P_N(z) M = 0$.
+\end{proof}
+
+\section{Canonical Tree Decomposition, Automatic Semisimplicity, and Absence of Generic Modules}
+
+\subsection{Root spaces, tree-isotypic components, and canonical decomposition}
+
+\begin{definition}[Root spaces and tree-isotypic modules]
+Let $P$ be an affine height-shift datum over $k$.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item For any left $A(P)$-module $M$ and integer $t \ge 0$, the \emph{root space of height $-t$} is $R_t(M) = \{x \in M : z x = \sigma(-t) x \text{ and } e x = x\}$, regarded as a $k$-vector space via $c \cdot x = (c \cdot 1_{A(P)}) x$ (which preserves both defining equations because $k \cdot 1_{A(P)}$ is central in $A(P)$).
+\item For any integer $m \ge 0$ and any $k$-vector space $V$, the \emph{tree-isotypic module} $S_m(V) = V^{\mathcal{T}_m}$ is the abelian group of functions $g : \mathcal{T}_m \to V$, equipped with the left $A(P)$-action
+\begin{equation}
+(a \cdot g)(u) = \sum_{v \in \mathcal{T}_m} (\rho_m(a)\delta_v)(u)\, g(v) \qquad (a \in A(P),\; u \in \mathcal{T}_m).
+\tag{27}
+\end{equation}
+
+\end{enumerate}
+Note that $S_m(V)$ is canonically isomorphic to $S_m \otimes_k V$ without using tensor products: (27) is visibly additive in $a$ and $g$, sends $1 \in A(P)$ to $\mathrm{id}_{S_m(V)}$ (as $(\delta_v)(u) = \delta_{v, u}$), and satisfies $(a b) \cdot g = a \cdot (b \cdot g)$ because $\rho_m(a b)\delta_w = \rho_m(a)\bigl(\sum_{v \in \mathcal{T}_m} (\rho_m(b)\delta_w)(v)\delta_v\bigr) = \sum_{v \in \mathcal{T}_m} (\rho_m(b)\delta_w)(v)\rho_m(a)\delta_v$. In addition, $(c \cdot 1_{A(P)}) \cdot g = c g$ for all $c \in k$.
+
+\end{definition}
+
+\begin{lemma}[Word calculus on root vectors]
+Let $M$ be a left $A(P)$-module, $t \ge 0$, and $r \in R_t(M)$. For every $b \in \{0, 1\}$ and every binary word $w \in \{0, 1\}^*$ with $|w| \le t$:
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item $p_b r = 0$ and $z(q_w r) = \sigma(-(t - |w|)) q_w r$.
+\item $p_b(q_w r) = q_{w'} r$ if $w = b w'$, and $p_b(q_w r) = 0$ otherwise.
+\item For every word $u \in \{0, 1\}^*$ with $|u| \le t$, one has $e p_u(q_w r) = r$ if $u = w$, and $e p_u(q_w r) = 0$ if $u \ne w$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $e r = r$ and $p_b e = 0$ (Proposition~2.4(1)), $p_b r = p_b e r = 0$. Since $z r = \sigma(-t) r$ and $-t + |w| = -(t - |w|)$, Proposition~2.4(3) yields $z(q_w r) = \sigma(-(t - |w|)) q_w r$.
+
+(2) If $w = \varnothing$, then $p_b(q_\varnothing r) = p_b r = 0$. Suppose $w = b' w'$ with $|w'| + 1 \le t$. If $b' \ne b$, then $p_b q_{b'} = 0$ gives $p_b(q_{b'} q_{w'} r) = 0$. If $b' = b$, then $z(q_{w'} r) = \sigma(-(t - |w'|)) q_{w'} r$ with $-(t - |w'|) \le -1 \ne 0$, so Proposition~2.4(4) gives $p_b(q_b q_{w'} r) = q_{w'} r$.
+
+(3) Inducting on $u$ using part 2 yields $p_u(q_w r) = q_{w'} r$ if $w = u w'$ and $0$ if $u$ is not a prefix of $w$. Applying $e$: if $w = u$ then $w' = \varnothing$ and $e r = r$; if $w = u b w''$ is a strict extension of $u$, then $e q_b = 0$ gives $e q_{b w''} r = 0$.
+
+\end{proof}
+
+\begin{theorem}[Canonical binary-tree decomposition]
+Let $P$ be an affine height-shift datum over $k$, let $M$ be a left $A(P)$-module, and let $N \ge 0$ be an integer such that $P_N(z) x = 0$ for all $x \in M$. Then the map
+
+\begin{equation}
+\Phi_M : \prod_{t=0}^{N-1} S_{t+1}(R_t(M)) \longrightarrow M, \qquad \Phi_M\bigl((g_t)_{0 \le t < N}\bigr) = \sum_{t=0}^{N-1} \sum_{u \in \mathcal{T}_{t+1}} q_u g_t(u),
+\tag{28}
+\end{equation}
+
+is an isomorphism of left $A(P)$-modules.
+
+\end{theorem}
+
+\begin{proof}
+Clearly $\Phi_M$ is additive. To verify $A(P)$-linearity, fix $0 \le t < N$ and set $m = t + 1$; it suffices to prove $\sum_{u \in \mathcal{T}_m} q_u ((a \cdot g)(u)) = a \sum_{u \in \mathcal{T}_m} q_u g(u)$ for all $a \in A(P)$ and $g \in S_m(R_t(M))$. The collection of $a \in A(P)$ with this property contains $k \cdot 1_{A(P)}$ (since $k \cdot 1_{A(P)}$ commutes with $q_u$) and is closed under addition and multiplication, so by Theorem~2.3(3) and linearity in $g$ (expanding $(a \cdot g)(u) = \sum_{v \in \mathcal{T}_m} (\rho_m(a)\delta_v)(u) g(v)$ and swapping the sums over $u$ and $v$) it reduces to checking
+
+\begin{equation*}
+\sum_{u \in \mathcal{T}_m} q_u \bigl((\rho_m(a)\delta_v)(u)\, r\bigr) = a (q_v r) \qquad (v \in \mathcal{T}_m,\; r \in R_t(M))
+\end{equation*}
+
+for each generator $a \in \{q_0, q_1, p_0, p_1, z\}$, where $|v| < m = t + 1$ means $|v| \le t$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item For $a = q_b$: if $|v| + 1 < m$, then $\rho_m(q_b)\delta_v = \delta_{b v}$ by (19), so the left-hand side equals $q_{b v} r = q_b(q_v r)$. If $|v| + 1 \ge m$, then $|v| = t$ and $\rho_m(q_b)\delta_v = 0$, so the left-hand side is $0$; on the right, Lemma~5.2(1) gives $z(q_v r) = \sigma(0) q_v r$, so Proposition~2.4(3) gives $(z - \sigma(1))(q_b q_v r) = 0$, and Lemma~4.7(1) (with $R = 1$ and $n = 1$) forces $q_b(q_v r) = 0$.
+\item For $a = p_b$: both sides equal $q_{w'} r$ if $v = b w'$ and $0$ otherwise, by (19) and Lemma~5.2(2).
+\item For $a = z$: by (20) and Lemma~5.2(1), with $|v| - (m - 1) = |v| - t = -(t - |v|)$, both sides equal $\sigma(-(t - |v|)) q_v r$.
+\end{itemize}
+\emph{Injectivity of $\Phi_M$.} Suppose $g = (g_t)_{0 \le t < N}$ lies in $\ker \Phi_M$, and fix $0 \le t_0 < N$ and $w \in \mathcal{T}_{t_0 + 1}$ (so $|w| \le t_0$). Applying $e p_w$ to $\Phi_M(g) = 0$ gives
+
+\begin{equation*}
+0 = \sum_{t=0}^{N-1} y_t, \qquad y_t := \sum_{u \in \mathcal{T}_{t+1}} e p_w q_u g_t(u).
+\end{equation*}
+
+We claim that $y_t$ is a $z$-eigenvector of weight $\sigma(-t)$ for every $0 \le t < N$. Indeed, for each $u \in \mathcal{T}_{t+1}$, Lemma~5.2(1) gives $z(q_u g_t(u)) = \sigma(|u| - t) q_u g_t(u)$, so Proposition~2.4(2)--(3) gives $z(e p_w q_u g_t(u)) = \sigma(|u| - |w| - t) e p_w q_u g_t(u)$. Moreover, $e p_w q_u g_t(u) = 0$ whenever $|u| \ne |w|$: if $|u| \le |w|$ with $|u| < |w|$, write $w = w_1 w_2$ with $|w_1| = |u|$ and $|w_2| \ge 1$; then $p_w q_u g_t(u) = p_{w_2}(p_{w_1} q_u g_t(u))$ vanishes because $p_{w_1} q_u g_t(u)$ equals $g_t(u)$ (killed by $p_b$ since $w_2 \ne \varnothing$) if $w_1 = u$ and $0$ otherwise (by Lemma~5.2(2)); if $|u| > |w|$, write $u = u_1 u_2$ with $|u_1| = |w|$ and $|u_2| \ge 1$; then $p_w q_u g_t(u)$ equals $q_{u_2} g_t(u)$ if $w = u_1$ (killed by $e$ since $u_2 \ne \varnothing$) and $0$ otherwise. For every surviving term we have $|u| = |w|$, hence $z(e p_w q_u g_t(u)) = \sigma(-t) e p_w q_u g_t(u)$, so $z y_t = \sigma(-t) y_t$. Since $\sigma(0), \sigma(-1), \ldots, \sigma(-(N - 1))$ are pairwise distinct, applying Lemma~4.1(1) (over $D = k$) gives $y_{t_0} = 0$. Finally, by Lemma~5.2(3), $y_{t_0} = \sum_{u \in \mathcal{T}_{t_0 + 1}} \delta_{w, u} g_{t_0}(u) = g_{t_0}(w)$, so $g_{t_0}(w) = 0$. Thus $g = 0$.
+
+\emph{Surjectivity of $\Phi_M$.} We first show by downward induction on $j \in \{0, \ldots, N - 1\}$ (i.e., ordinary induction on $d = N - j$) that every $x \in M$ with $z x = \sigma(-j) x$ lies in $\mathrm{im}\,\Phi_M$. Write
+
+\begin{equation*}
+x = e x + q_0(p_0 x) + q_1(p_1 x).
+\end{equation*}
+
+Since $z e = e z$ and $e^2 = e$, we have $r := e x \in R_j(M)$, and $e x = q_\varnothing r = \Phi_M(g^{(0)})$ where $g^{(0)}$ is supported at $t = j$ and $u = \varnothing$ with value $r$. For each $b \in \{0, 1\}$, Proposition~2.4(3) gives $(z - \sigma(-(j + 1)))(p_b x) = 0$. If $j + 1 < N$, the induction hypothesis yields $p_b x = \Phi_M(g^{(b)})$ for some $g^{(b)}$, and $A(P)$-linearity gives $q_b(p_b x) = \Phi_M(q_b \cdot g^{(b)}) \in \mathrm{im}\,\Phi_M$. If $j + 1 \ge N$, then Lemma~4.7(1) (with $R = 1$ and $n = -(j + 1)$) forces $p_b x = 0$, so $q_b(p_b x) = 0 \in \mathrm{im}\,\Phi_M$. Since $\mathrm{im}\,\Phi_M$ is an additive subgroup, $x \in \mathrm{im}\,\Phi_M$. Now any $x \in M$ satisfies $P_N(z) x = 0$, so Lemma~4.7(2) (with $R = 1$) decomposes $x = \sum_{j=0}^{N-1} y_j$ with $z y_j = \sigma(-j) y_j$, whence $x \in \mathrm{im}\,\Phi_M$.
+
+\end{proof}
+
+\subsection{Automatic semisimplicity, indecomposables, and absence of generic modules}
+
+For any $0 \le t_0 < N$ and $r \in R_{t_0}(M)$, define the left $A(P)$-module homomorphism
+
+\begin{equation}
+\iota_{t_0, r} : S_{t_0 + 1} \longrightarrow \prod_{t=0}^{N-1} S_{t+1}(R_t(M)), \qquad (\iota_{t_0, r}(h))_t(u) = \begin{cases} h(u) r & \text{if } t = t_0, \\ 0 & \text{if } t \ne t_0. \end{cases}
+\tag{29}
+\end{equation}
+
+It is $A(P)$-linear because for every $h = \sum_v h(v)\delta_v \in S_{t_0 + 1}$,
+\begin{equation*}
+(\rho_{t_0 + 1}(a) h)(u) r = \sum_v (\rho_{t_0 + 1}(a)\delta_v)(u)(h(v) r),
+\end{equation*}
+and it is injective whenever $r \ne 0$ (since $h(u) r = h'(u) r$ with $r \ne 0$ implies $h(u) = h'(u)$ in the field $k$).
+
+\begin{theorem}[Automatic semisimplicity and classification of indecomposables]
+Let $P$ be an affine height-shift datum over $k$ and let $M$ be a left $A(P)$-module.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item If $P_N(z) M = 0$ for some $N \ge 0$, then $M$ is a semisimple left $A(P)$-module (equal to the sum of its simple $A(P)$-submodules). If in addition $M$ is indecomposable, then $M \cong S_m$ for some integer $1 \le m \le N$.
+\item Every finite-dimensional left $A(P)$-module is endofinite, and every endofinite (hence every finite-dimensional) left $A(P)$-module is semisimple.
+\item A left $A(P)$-module $M$ is indecomposable and endofinite if and only if $M \cong S_m$ for some integer $m \ge 1$. Similarly, $M$ is finite-dimensional over $k$ and indecomposable if and only if $M \cong S_m$ for some integer $m \ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Assume $P_N(z) M = 0$ and let $\Phi_M$ be the isomorphism of Theorem~5.3. Every $x \in M$ equals $\Phi_M(g) = \sum_{t=0}^{N-1} \sum_{u \in \mathcal{T}_{t+1}} q_u g_t(u)$ where $g = \Phi_M^{-1}(x)$. For each term $(t_0, u_0)$, set $r = g_{t_0}(u_0) \in R_{t_0}(M)$. If $r = 0$, the term vanishes. If $r \ne 0$, then $\psi = \Phi_M \circ \iota_{t_0, r} : S_{t_0 + 1} \to M$ is injective, so $\mathrm{im}\,\psi \cong S_{t_0 + 1}$ is a simple $A(P)$-submodule of $M$ by Theorem~3.6(3), and $\psi(\delta_{u_0}) = q_{u_0} r \in \mathrm{im}\,\psi$. Thus $M$ is the sum of its simple $A(P)$-submodules, hence semisimple.
+
+Now assume in addition that $M$ is indecomposable. Since $M$ is nontrivial, pick $0 \ne x \in M$; then $\Phi_M^{-1}(x) \ne 0$, so there exist $0 \le t_0 < N$ and $u_0 \in \mathcal{T}_{t_0 + 1}$ with $r := (\Phi_M^{-1}(x))_{t_0}(u_0) \ne 0$ in $R_{t_0}(M)$. Choose a $k$-linear functional $\pi : R_{t_0}(M) \to k$ with $\pi(r) = 1$ (projecting $R_{t_0}(M)$ onto the $1$-dimensional subspace $k \cdot r$ along a complementary $k$-subspace). Define the $A(P)$-linear retraction
+
+\begin{equation*}
+\mathrm{ret} : \prod_{t=0}^{N-1} S_{t+1}(R_t(M)) \longrightarrow S_{t_0 + 1}, \qquad (\mathrm{ret}(g))(u) = \pi(g_{t_0}(u)).
+\end{equation*}
+
+This is $A(P)$-linear because $\pi$ is $k$-linear and therefore commutes with the finite $k$-linear combination (27), and it satisfies $\mathrm{ret}(\iota_{t_0, r}(h))(u) = \pi(h(u) r) = h(u)\pi(r) = h(u)$, i.e., $\mathrm{ret} \circ \iota_{t_0, r} = \mathrm{id}_{S_{t_0 + 1}}$. Set $\psi = \Phi_M \circ \iota_{t_0, r} : S_{t_0 + 1} \to M$ and $\eta = \psi \circ \mathrm{ret} \circ \Phi_M^{-1} \in \mathrm{End}_{A(P)}(M)$. Then $\eta^2 = \eta$ since $(\mathrm{ret} \circ \Phi_M^{-1}) \circ \psi = \mathrm{id}_{S_{t_0 + 1}}$, and $\eta \ne 0$ because $\eta(\psi(\delta_\varnothing)) = \psi(\delta_\varnothing) \ne 0$ (as $\psi$ is injective and $\delta_\varnothing \ne 0$). By indecomposability of $M$, $\eta = \mathrm{id}_M$, so $\psi$ is also surjective (with inverse $\mathrm{ret} \circ \Phi_M^{-1}$) and yields an $A(P)$-module isomorphism $S_{t_0 + 1} \xrightarrow{\sim} M$ with $1 \le m := t_0 + 1 \le N$.
+
+(2) Let $M$ be finite-dimensional over $k$ and set $E = \mathrm{End}_{A(P)}(M)$. Because $k \cdot 1_{A(P)}$ is central in $A(P)$, for each $c \in k$ the scalar operator $\mu_c(x) = c x$ belongs to $E$. Consequently every $E$-submodule $U \le M$ is closed under scalar multiplication by $k$ and yields a $k$-subspace $\widetilde{U} \le M$ with strict inclusion preserved: $U_1 < U_2 \implies \widetilde{U}_1 < \widetilde{U}_2$. Since $M$ is finite-dimensional over $k$, it is both Noetherian and Artinian over $k$, so the order embedding $U \mapsto \widetilde{U}$ makes $M$ both Noetherian and Artinian over $E$, i.e., endofinite. Every endofinite module satisfies $P_N(z) M = 0$ for some $N \ge 1$ by Corollary~4.9, hence is semisimple by part 1.
+
+(3) If $M$ is indecomposable and endofinite, Corollary~4.9 and part 1 yield $M \cong S_m$ for some $m \ge 1$. Conversely, for every $m \ge 1$, $S_m$ is finite-dimensional and indecomposable by Theorem~3.6(3), hence also endofinite by part 2; both properties are invariant under $A(P)$-linear isomorphism. The finite-dimensional equivalence follows immediately.
+
+\end{proof}
+
+\begin{corollary}[Absence of generic modules, splitting of extensions, and failure of strongly unbounded type]
+Let $P$ be an affine height-shift datum over $k$.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item The algebra $A(P)$ admits no generic left module.
+\item Every short exact sequence of finite-dimensional left $A(P)$-modules splits: if $M$ is a finite-dimensional left $A(P)$-module and $f : M \to Q$ is a surjective $A(P)$-linear map, there exists an $A(P)$-linear map $g : Q \to M$ with $f \circ g = \mathrm{id}_Q$.
+\item If $M_1$ and $M_2$ are finite-dimensional indecomposable left $A(P)$-modules with $\dim_k M_1 = \dim_k M_2$, then $M_1 \cong M_2$. In particular, $A(P)$ does not have strongly unbounded representation type.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) If $M$ were a generic left $A(P)$-module, then $M$ would be indecomposable and endofinite, hence $M \cong S_m$ for some $m \ge 1$ by Theorem~5.4(3); this implies $\dim_k M = 2^m - 1 < \infty$, contradicting the infinite-dimensionality of $M$.
+
+(2) By Theorem~5.4(2), $M$ is a semisimple left $A(P)$-module, so the submodule $\ker f \le M$ admits an $A(P)$-linear complement $C \le M$ ($M = \ker f \oplus C$). The restriction $f|_C : C \to Q$ is then bijective and $A(P)$-linear, and composing $(f|_C)^{-1} : Q \to C$ with the inclusion $C \hookrightarrow M$ gives an $A(P)$-linear section $g : Q \to M$ with $f \circ g = \mathrm{id}_Q$.
+
+(3) By Theorem~5.4(3), $M_1 \cong S_{m_1}$ and $M_2 \cong S_{m_2}$ for some $m_1, m_2 \ge 1$. Then $2^{m_1} - 1 = \dim_k M_1 = \dim_k M_2 = 2^{m_2} - 1$, so $m_1 = m_2$ and $M_1 \cong S_{m_1} \cong M_2$. If $A(P)$ had strongly unbounded representation type, there would exist $d \ge 0$ and pairwise non-isomorphic finite-dimensional indecomposable left $A(P)$-modules $(M_i)_{i \ge 0}$ of dimension $d$, forcing $M_0 \cong M_1$, a contradiction.
+
+\end{proof}
+
+\subsection{Exact endolengths, full endofinite characterization, and sharp depth bound}
+
+\begin{theorem}[Exact endolengths and full endofinite characterization]
+Let $P$ be an affine height-shift datum over $k$.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item For every integer $m \ge 1$, the simple module $S_m$ admits an $\mathrm{End}_{A(P)}(S_m)$-composition series from $0$ to $S_m$ of exact length $2^m - 1$.
+\item For every left $A(P)$-module $M$, $M$ is endofinite if and only if there exists an integer $N \ge 0$ such that $P_N(z) x = 0$ for all $x \in M$. When $P_N(z) M = 0$, $M$ admits an explicit $\mathrm{End}_{A(P)}(M)$-composition series from $0$ to $M$ of length
+\begin{equation}
+d(M) = \sum_{\substack{0 \le t < N \\ R_t(M) \ne 0}} (2^{t+1} - 1).
+\tag{30}
+\end{equation}
+
+\item If $M$ is a left $A(P)$-module with an $\mathrm{End}_{A(P)}(M)$-composition series of length $L$ and $t \ge 0$ is an integer with $R_t(M) \ne 0$, then $2^{t+1} - 1 \le L$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By Theorem~3.6(3), every $\varphi \in E := \mathrm{End}_{A(P)}(S_m)$ is scalar multiplication by a unique $c \in k$, so the lattice of $E$-submodules of $S_m$ is isomorphic to the lattice of $k$-subspaces of $S_m$. Enumerating $\mathcal{T}_m = \{u_0, \ldots, u_{d-1}\}$ with $d = 2^m - 1$ (Proposition~3.2), the flag $W_j = \mathrm{span}_k\{\delta_{u_i} : 0 \le i < j\}$ ($0 \le j \le d$) satisfies $\dim_k W_j = j$, $W_0 = 0$, $W_d = S_m$, and $W_j \lessdot W_{j+1}$ for all $0 \le j < d$ (since no subspace can satisfy $j < \dim_k U < j + 1$). Transporting along the lattice isomorphism gives an $E$-composition series of length $2^m - 1$.
+
+(2) The forward implication is Corollary~4.9. Conversely, suppose $P_N(z) M = 0$, set $E = \mathrm{End}_{A(P)}(M)$, and let $\Phi_M$ be the isomorphism of Theorem~5.3. Note first how every $\varphi \in E$ acts in the coordinates of $\Phi_M$: for every $0 \le s < N$ and $r \in R_s(M)$, $\varphi(r)$ again lies in $R_s(M)$ (as $\varphi$ commutes with $z$ and $e$), and $\Phi_M\bigl((u \mapsto \varphi(g_s(u)))_{0 \le s < N}\bigr) = \sum_s \sum_u q_u \varphi(g_s(u)) = \varphi(\Phi_M(g))$, so
+
+\begin{equation}
+(\Phi_M^{-1}(\varphi(x)))_s(u) = \varphi\bigl((\Phi_M^{-1}(x))_s(u)\bigr) \qquad (0 \le s < N,\; u \in \mathcal{T}_{s+1}).
+\tag{31}
+\end{equation}
+
+Conversely, for any fixed $0 \le t < N$ and any $k$-linear endomorphism $\psi \in \mathrm{End}_k(R_t(M))$, applying $\psi$ entrywise on the $t$-th factor $S_{t+1}(R_t(M))$ and $0$ on all factors $s \ne t$ commutes with (27) (by $k$-linearity of $\psi$), hence conjugates via $\Phi_M$ to an endomorphism $\varphi_{t, \psi} \in E$ satisfying $(\Phi_M^{-1}(\varphi_{t, \psi}(x)))_t(u) = \psi((\Phi_M^{-1}(x))_t(u))$ and $(\Phi_M^{-1}(\varphi_{t, \psi}(x)))_s(u) = 0$ for $s \ne t$.
+
+Now let $\mathcal{P} = \{(t, u) : 0 \le t < N,\; u \in \mathcal{T}_{t+1},\; R_t(M) \ne 0\}$, which is finite of cardinality $d = d(M)$ in (30) by Proposition~3.2, and enumerate $\mathcal{P} = \{(t_0, u_0), \ldots, (t_{d-1}, u_{d-1})\}$. For $0 \le j \le d$, define
+
+\begin{equation*}
+W_j = \{x \in M : (\Phi_M^{-1}(x))_{t_i}(u_i) = 0 \text{ for all } j \le i < d\}.
+\end{equation*}
+
+Each $W_j$ is an $E$-submodule of $M$ by (31) (since $\varphi(0) = 0$), with $W_0 = 0$ (if $x \in W_0$, every coordinate at $(s, v)$ with $R_s(M) \ne 0$ vanishes and every coordinate with $R_s(M) = 0$ vanishes automatically, so $\Phi_M^{-1}(x) = 0$) and $W_d = M$. To see $W_j \lessdot W_{j+1}$ for $0 \le j < d$, set $(t, u) = (t_j, u_j)$, and for $r \in R_t(M)$ let $\varepsilon_j(r) \in M$ be the image under $\Phi_M$ of the tuple equal to $r$ at $(t, u)$ and $0$ elsewhere. Then $\varepsilon_j(r) \in W_{j+1}$, and picking $0 \ne r_0 \in R_t(M)$ gives $\varepsilon_j(r_0) \notin W_j$, so $W_j < W_{j+1}$. Suppose $W_j < U \le W_{j+1}$ for an $E$-submodule $U$. Choose $y \in U \setminus W_j$; since $y \in W_{j+1}$, we must have $r_y := (\Phi_M^{-1}(y))_t(u) \ne 0$. Pick a $k$-linear form $\pi : R_t(M) \to k$ with $\pi(r_y) = 1$. For any $r \in R_t(M)$, define $\psi \in \mathrm{End}_k(R_t(M))$ by $\psi(w) = \pi(w) r$ and let $\varphi = \varphi_{t, \psi} \in E$. Then $\varphi(y) \in U$, and $\varepsilon_j(r) - \varphi(y) \in W_j$: at index $i = j$ the $(t, u)$-coordinate is $r - \psi(r_y) = r - r = 0$, while for $i > j$ both coordinates vanish (since $y \in W_{j+1}$ and $\psi(0) = 0$). Hence $\varepsilon_j(r) = (\varepsilon_j(r) - \varphi(y)) + \varphi(y) \in U$ for every $r \in R_t(M)$. Now for any $z' \in W_{j+1}$, setting $r = (\Phi_M^{-1}(z'))_t(u)$ yields $z' - \varepsilon_j(r) \in W_j \le U$, so $z' \in U$ and $U = W_{j+1}$. Thus $0 = W_0 \lessdot W_1 \lessdot \dots \lessdot W_d = M$ is an $E$-composition series of length $d(M)$. By Lemma~4.4, $M$ has no strictly ascending or strictly descending chain of $E$-submodules of length $d(M) + 1$, so $M$ is both Noetherian and Artinian over $E$, hence endofinite.
+
+(3) Set $N = \max(L, 1)$. By Theorem~4.6 and Theorem~4.8, $P_N(z) M = 0$. Pick $0 \ne r_0 \in R_t(M)$. Since $z r_0 = \sigma(-t) r_0$, we have $0 = P_N(z) r_0 = \bigl(\prod_{j=0}^{N-1}(\sigma(-t) - \sigma(-j))\bigr) r_0$, forcing $t < N$ by injectivity of $\sigma$. Using $\Phi_M$ from Theorem~5.3, enumerate $\mathcal{T}_{t+1} = \{u_0, \ldots, u_{d-1}\}$ with $d = 2^{t+1} - 1$, and define $W_j = \{x \in M : (\Phi_M^{-1}(x))_t(u_i) = 0 \text{ for all } j \le i < d\}$ ($0 \le j \le d$). Each $W_j$ is an $E$-submodule by (31), and the chain $W_0 < W_1 < \dots < W_d$ is strictly increasing (the element supported at $(t, u_j)$ with value $r_0$ lies in $W_{j+1} \setminus W_j$), so Lemma~4.4 yields $2^{t+1} - 1 = d \le L$.
+
+\end{proof}
+
+\section{Forced Ring-Theoretic Pathologies and the Left Ore Domain Converse}
+
+\subsection{Failure of left and right Noetherianity and of every polynomial identity}
+
+For each integer $j \ge 0$, define the \emph{spine element}
+
+\begin{equation}
+s_j = q_0^j q_1 p_1 p_0^j \in A(P).
+\tag{32}
+\end{equation}
+
+\begin{theorem}[Failure of left and right Noetherianity]
+For every field $k$ and every affine height-shift datum $P$ over $k$, the algebra $A(P)$ is neither left Noetherian nor right Noetherian.
+
+\end{theorem}
+
+\begin{proof}
+For each integer $i \ge 0$, define the binary word $w_i = 0^i 1 \in \{0, 1\}^*$ of length $i + 1$, regarded as a node of $\mathcal{T}_{i+2}$ (since $|w_i| = i + 1 < i + 2$). Using Lemma~3.4, let us compute $\rho_{i+2}(s_j)$ on $S_{i+2}$:
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item For $0 \le j \le i$, repeated application of (19) gives $\rho_{i+2}(p_0^j)\delta_{w_i} = \delta_{w_{i-j}}$. If $j = i$, then $w_0 = 1$, so $\rho_{i+2}(p_1)\delta_1 = \delta_\varnothing$, $\rho_{i+2}(q_1)\delta_\varnothing = \delta_1$, and $\rho_{i+2}(q_0^i)\delta_1 = \delta_{w_i}$; thus $\rho_{i+2}(s_i)\delta_{w_i} = \delta_{w_i}$. If $j < i$, then $w_{i-j} = 0 w_{i-j-1}$ begins with $0 \ne 1$, so $\rho_{i+2}(p_1)\delta_{w_{i-j}} = 0$ and therefore $\rho_{i+2}(s_j)\delta_{w_i} = 0$.
+\item Moreover, for $0 \le j < i$ and \emph{every} $h \in S_{i+2}$, we have $(\rho_{i+2}(s_j) h)(w_i) = 0$. Indeed, by (17), $(\rho_{i+2}(q_0^j) g)(0^j u) = g(u)$ for any $g \in S_{i+2}$; applying this to $g = \rho_{i+2}(q_1 p_1 p_0^j) h$ and $w_i = 0^j w_{i-j}$ yields $(\rho_{i+2}(s_j) h)(w_i) = (\rho_{i+2}(q_1)(\rho_{i+2}(p_1 p_0^j) h))(w_{i-j}) = 0$, because $w_{i-j} = 0 w_{i-j-1}$ begins with $0 \ne 1$.
+\end{enumerate}
+To show that $A(P)$ is not left Noetherian, consider the ascending chain of left ideals $I_n = \sum_{j=0}^{n-1} A(P) s_j$ ($n \ge 0$). For every $n \ge 0$, $s_n \in I_{n+1} \setminus I_n$: every $x \in I_n$ satisfies $\rho_{n+2}(x)\delta_{w_n} = 0$ because $\rho_{n+2}(s_j)\delta_{w_n} = 0$ for all $j < n$ (and hence $\rho_{n+2}(a s_j)\delta_{w_n} = \rho_{n+2}(a)(0) = 0$), whereas $\rho_{n+2}(s_n)\delta_{w_n} = \delta_{w_n} \ne 0$. Thus $I_0 < I_1 < I_2 < \dots$ is strictly ascending, contradicting left Noetherianity.
+
+To show that $A(P)$ is not right Noetherian (that is, $A(P)^{\mathrm{op}}$ is not left Noetherian), consider the ascending chain of right ideals $J_n = \sum_{j=0}^{n-1} s_j A(P)$ ($n \ge 0$). For every $n \ge 0$, $s_n \in J_{n+1} \setminus J_n$: every $x \in J_n$ satisfies $(\rho_{n+2}(x)\delta_{w_n})(w_n) = 0$ because for all $j < n$ and $a \in A(P)$, item 2 with $h = \rho_{n+2}(a)\delta_{w_n}$ yields $(\rho_{n+2}(s_j a)\delta_{w_n})(w_n) = 0$, whereas $(\rho_{n+2}(s_n)\delta_{w_n})(w_n) = \delta_{w_n}(w_n) = 1 \ne 0$. Thus $J_0 < J_1 < J_2 < \dots$ is strictly ascending, so $A(P)$ is not right Noetherian.
+
+\end{proof}
+
+\begin{theorem}[Infinite-dimensionality and absence of polynomial identities]
+Let $P$ be an affine height-shift datum over $k$.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item The algebra $A(P)$ is not finite-dimensional over $k$.
+\item For every integer $r \ge 0$ and every noncommutative polynomial $f \in k\langle x_1, \ldots, x_r \rangle$, if $f(a_1, \ldots, a_r) = 0$ in $A(P)$ for all $(a_1, \ldots, a_r) \in A(P)^r$, then $f = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Suppose $\dim_k A(P) = d < \infty$. Choose $m = d + 1 \ge 1$. By Theorem~3.6(2), $\rho_m : A(P) \to \mathrm{End}_k(S_m)$ is a surjective $k$-linear map, so $(2^m - 1)^2 = \dim_k \mathrm{End}_k(S_m) \le \dim_k A(P) = d$. Since $2^{d+1} - 1 \ge d + 1 > d$, we have $(2^m - 1)^2 > d$, a contradiction.
+
+(2) Suppose toward a contradiction that $0 \ne f \in k\langle x_1, \ldots, x_r \rangle$ vanishes on $A(P)^r$. Under the canonical $k$-algebra isomorphism $k\langle x_1, \ldots, x_r \rangle \cong k[\mathcal{M}_r]$, where $\mathcal{M}_r = \{1, \ldots, r\}^*$ is the free monoid on $r$ letters, write $f = \sum_{w \in \mathcal{M}_r} c_w w$ and pick a word $w_0 \in \mathcal{M}_r$ with $c_{w_0} \ne 0$. Set $d = |w_0|$ and let $\mathcal{W} = \{w \in \mathcal{M}_r : |w| \le d\}$, which is finite (as $w \mapsto (w[0], \ldots, w[d - 1])$ injects $\mathcal{W}$ into $(\mathrm{Fin}\,d \to \mathrm{Option}(\mathrm{Fin}\,r))$). On the finite-dimensional $k$-vector space $k^{\mathcal{W}}$, define truncated left-shift operators $L_1, \ldots, L_r \in \mathrm{End}_k(k^{\mathcal{W}})$ by
+
+\begin{equation*}
+(L_i h)(u) = \begin{cases} h(v) & \text{if } u = i v, \\ 0 & \text{otherwise.} \end{cases}
+\end{equation*}
+
+Let $\delta_\varnothing \in k^{\mathcal{W}}$ be the indicator of the empty word $\varnothing \in \mathcal{W}$. Induction on $w \in \mathcal{M}_r$ shows that for every $u \in \mathcal{W}$, $((L_{w_1} \dots L_{w_s})\delta_\varnothing)(u)$ equals $1$ if $u = w$ and $0$ if $u \ne w$. Evaluating at $u = w_0 \in \mathcal{W}$ therefore isolates $c_{w_0}$:
+
+\begin{equation}
+(f(L_1, \ldots, L_r)\delta_\varnothing)(w_0) = \sum_{w \in \mathcal{M}_r} c_w\, ((L_w)\delta_\varnothing)(w_0) = c_{w_0} \ne 0.
+\tag{33}
+\end{equation}
+
+Now set $m = |\mathcal{W}| + 1 \ge 1$. Since $|\mathcal{T}_m| = 2^{|\mathcal{W}| + 1} - 1 \ge |\mathcal{W}|$, there exists an injection $\iota : \mathcal{W} \hookrightarrow \mathcal{T}_m$. Define the $k$-linear restriction $\mathrm{res} : S_m \to k^{\mathcal{W}}$ by $(\mathrm{res}\,H)(u) = H(\iota(u))$ and its $k$-linear section $\mathrm{sec} : k^{\mathcal{W}} \to S_m$ extending $h \in k^{\mathcal{W}}$ by $0$ outside $\mathrm{im}\,\iota$, so $\mathrm{res} \circ \mathrm{sec} = \mathrm{id}_{k^{\mathcal{W}}}$. Set $T_i = \mathrm{sec} \circ L_i \circ \mathrm{res} \in \mathrm{End}_k(S_m)$ for $1 \le i \le r$. Then $\mathrm{res} \circ T_i = L_i \circ \mathrm{res}$ for every $i$, and structural induction on $p \in k\langle x_1, \ldots, x_r \rangle$ yields $\mathrm{res}(p(T_1, \ldots, T_r) H) = p(L_1, \ldots, L_r)(\mathrm{res}\,H)$ for all $H \in S_m$. By Theorem~3.6(2), choose $a_i \in A(P)$ with $\rho_m(a_i) = T_i$ for $1 \le i \le r$. Since $\rho_m$ is a $k$-algebra homomorphism, $f(T_1, \ldots, T_r) = \rho_m(f(a_1, \ldots, a_r)) = \rho_m(0) = 0$. Therefore
+
+\begin{equation*}
+f(L_1, \ldots, L_r)\delta_\varnothing = f(L_1, \ldots, L_r)(\mathrm{res}(\mathrm{sec}\,\delta_\varnothing)) = \mathrm{res}(f(T_1, \ldots, T_r)(\mathrm{sec}\,\delta_\varnothing)) = 0,
+\end{equation*}
+
+contradicting (33).
+
+\end{proof}
+
+\subsection{The left Ore, left Noetherian, and commutative domain converse}
+
+Let $A$ be a domain (a nontrivial associative unital ring with no nonzero zero-divisors) and let $A^\circ = A \setminus \{0\}$ be its multiplicative submonoid of non-zero-divisors. Recall that $A^\circ$ is a \emph{left Ore set} if for every $r \in A$ and $s \in A^\circ$ there exist $r' \in A$ and $s' \in A^\circ$ such that $s' r = r' s$ (the second Ore condition, cancellation of right multiplication by $s \in A^\circ$, holds automatically in a domain). In that case the left Ore localization $Q = A[A^{\circ -1}]$, consisting of formal left fractions $s^{-1} r$ ($r \in A$, $s \in A^\circ$), is a division ring containing $A$ via the injective ring homomorphism $\nu : A \to Q$, $a \mapsto 1^{-1} a$, and is a left $A$-module via $a \cdot x = \nu(a) x$.
+
+\begin{theorem}[Generic left modules over infinite-dimensional left Ore domains]
+Let $k$ be a field and let $A$ be an associative unital $k$-algebra which is a domain with $\neg\,\dim_k A < \infty$ whose nonzero elements $A^\circ$ form a left Ore set. Let $Q = A[A^{\circ -1}]$ be its left Ore division ring.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item Every left $A$-module endomorphism $\varphi \in \mathrm{End}_A(Q)$ is right multiplication by $\varphi(1)$: $\varphi(x) = x \varphi(1)$ for all $x \in Q$.
+\item As a left $\mathrm{End}_A(Q)$-module, $Q$ is simple, and hence endofinite of endolength $1$.
+\item As a left $A$-module, $Q$ is generic (indecomposable, infinite-dimensional over $k$, and endofinite).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $x = s^{-1} r \in Q$ with $r \in A$ and $s \in A^\circ$. In $Q$, $s \cdot (s^{-1} r) = \nu(s)(s^{-1} r) = 1^{-1} r = r \cdot 1$, so by $A$-linearity of $\varphi$,
+
+\begin{equation*}
+\nu(s)\varphi(s^{-1} r) = s \cdot \varphi(s^{-1} r) = \varphi(s \cdot (s^{-1} r)) = \varphi(r \cdot 1) = r \cdot \varphi(1) = \nu(r)\varphi(1).
+\end{equation*}
+
+Also $\nu(s) \ne 0$ in $Q$ (if $1^{-1} s = 0$, then $u s = 0$ for some $u \in A^\circ$, contradicting $s \ne 0$ in the domain $A$). Since $\nu(s)(s^{-1} r) = \nu(r)$, multiplying on the left by $\nu(s)^{-1}$ in the division ring $Q$ yields $\varphi(s^{-1} r) = \nu(s)^{-1}\nu(r)\varphi(1) = (s^{-1} r)\varphi(1)$.
+
+(2) Since $Q$ is a division ring, $Q$ is nontrivial. Let $U \le Q$ be any nonzero $\mathrm{End}_A(Q)$-submodule, and pick $0 \ne x \in U$. For any $y \in Q$, right multiplication $R_{x^{-1} y}(w) = w(x^{-1} y)$ lies in $\mathrm{End}_A(Q)$ (as $a \cdot (w(x^{-1} y)) = (a \cdot w)(x^{-1} y)$ by associativity), so $y = x(x^{-1} y) = R_{x^{-1} y}(x) \in U$. Thus $U = Q$ and $Q$ is simple over $\mathrm{End}_A(Q)$, hence both Noetherian and Artinian (i.e., endofinite of endolength $1$, with composition series $0 \lessdot Q$).
+
+(3) For any idempotent $\eta \in \mathrm{End}_A(Q)$, part 1 gives $\eta(1) = \eta(\eta(1)) = \eta(1)^2$ in the division ring $Q$, so $\eta(1)(\eta(1) - 1) = 0$, giving $\eta(1) = 0$ (hence $\eta = 0$ by part 1) or $\eta(1) = 1$ (hence $\eta = \mathrm{id}_Q$ by part 1); thus $Q$ is indecomposable. Finally, $\nu : A \to Q$ is an injective $k$-linear map (since $\nu(a) = 0$ implies $u a = 0$ for some $u \in A^\circ$, hence $a = 0$); if $Q$ were finite-dimensional over $k$, then $A$ would be finite-dimensional over $k$, contradicting $\neg\,\dim_k A < \infty$. Together with part 2, $Q$ is a generic left $A$-module.
+
+\end{proof}
+
+\begin{theorem}[Goldie's left Ore theorem and Noetherian/commutative consequences {\cite{r6}}]
+Let $A$ be any left Noetherian domain. Then $A^\circ$ is a left Ore set. Consequently, for every field $k$, every infinite-dimensional left Noetherian domain over $k$ and every infinite-dimensional commutative domain over $k$ admits a generic left module of endolength $1$.
+
+\end{theorem}
+
+\begin{proof}
+Let $r \in A$ and $s \in A^\circ$; we seek $r' \in A$ and $s' \in A^\circ$ with $s' r = r' s$. If $r = 0$, take $r' = 0$ and $s' = 1 \in A^\circ$. Assume $r \ne 0$. Consider the ascending chain of left ideals
+
+\begin{equation*}
+I_n = \sum_{j=0}^{n-1} A r s^j \qquad (n \ge 0).
+\end{equation*}
+
+Since $A$ is left Noetherian, this chain cannot be strictly increasing, so there exists $n \ge 0$ with $I_n = I_{n+1}$, meaning $r s^n \in I_n$: there exist $c_0, \ldots, c_{n-1} \in A$ such that
+
+\begin{equation*}
+r s^n = \sum_{j=0}^{n-1} c_j r s^j.
+\end{equation*}
+
+Necessarily $n \ge 1$ (as $r s^0 = r \ne 0$) and not all $c_j$ vanish (as $r s^n \ne 0$ in the domain $A$). Let $m \in \{0, \ldots, n - 1\}$ be the smallest index with $c_m \ne 0$. Then $c_j = 0$ for all $j < m$, so
+
+\begin{equation*}
+r s^n = \sum_{j=m}^{n-1} c_j r s^j = c_m r s^m + \Biggl(\sum_{i=0}^{n - m - 2} c_{m + 1 + i} r s^i\Biggr) s^{m+1}.
+\end{equation*}
+
+Writing $r s^n = (r s^{n - m - 1}) s^{m+1}$ (valid since $m + 1 \le n$) and rearranging yields
+
+\begin{equation*}
+\Biggl(c_m r - \biggl(r s^{n - m - 1} - \sum_{i=0}^{n - m - 2} c_{m + 1 + i} r s^i\biggr) s\Biggr) s^m = 0.
+\end{equation*}
+
+Since $s^m \in A^\circ$ and $A$ is a domain, the first factor vanishes, giving $s' r = r' s$ with $s' = c_m \in A^\circ$ (as $c_m \ne 0$) and $r' = r s^{n - m - 1} - \sum_{i=0}^{n - m - 2} c_{m + 1 + i} r s^i \in A$. Because $A$ is a domain, right multiplication by elements of $A^\circ$ is injective, so $A^\circ$ is a left Ore set.
+
+The consequence for infinite-dimensional left Noetherian domains over $k$ now follows immediately from Theorem~6.3, and the consequence for infinite-dimensional commutative domains over $k$ follows likewise since $s r = r s$ makes $A^\circ$ trivially a left Ore set.
+
+\end{proof}
+
+\section{Field-Theoretic Classification and Resolution of the Problem}
+
+\begin{theorem}[Characterization of locally finite fields]
+Let $k$ be a field.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item Every unit $\zeta \in k^\times$ has finite multiplicative order if and only if there exists a prime $p$ such that $\mathrm{char}\,k = p$ and $k$ is algebraic over $\mathbb{F}_p$.
+\item If $\mathrm{char}\,k = 0$, then $k$ is not locally finite.
+\item If $k$ is not locally finite, then $k$ is infinite.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Suppose first that every $\zeta \in k^\times$ has finite order, and let $p = \mathrm{char}\,k$. If $p = 0$, then $2 \in k^\times$ has finite order, so $2^n = 1$ in $k$ for some $n \ge 1$; injectivity of $\mathbb{N} \to k$ yields $2^n = 1$ in $\mathbb{N}$, contradicting $2^n \ge 2$. Hence $p \ne 0$, so $p$ is prime and the canonical ring homomorphism $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z} \to k$ makes $k$ an $\mathbb{F}_p$-algebra. For every $x \in k$, either $x = 0$ (a root of $T \in \mathbb{F}_p[T]$) or $x \in k^\times$, in which case $x^n = 1$ for some $n \ge 1$ and $x$ is a root of the nonzero polynomial $T^n - 1 \in \mathbb{F}_p[T]$. Thus $k$ is algebraic over $\mathbb{F}_p$.
+
+Conversely, suppose $p$ is prime and $k$ is an algebraic $\mathbb{F}_p$-algebra, and let $\zeta \in k^\times$. Choose a nonzero polynomial $q \in \mathbb{F}_p[T]$ with $q(\zeta) = 0$, set $d = \deg q$, and let $q_{\mathrm{mon}} = \mathrm{lc}(q)^{-1} q \in \mathbb{F}_p[T]$, which is monic of degree $d$ with $q_{\mathrm{mon}}(\zeta) = 0$. Note $d \ge 1$ (if $d = 0$, then $q$ is a nonzero constant in $\mathbb{F}_p$, contradicting $q(\zeta) = 0$ and injectivity of $\mathbb{F}_p \to k$). Let $V = \mathrm{span}_{\mathbb{F}_p}\{1, \zeta, \ldots, \zeta^{d-1}\} \subset k$. For every integer $n \ge 0$, Euclidean division $T^n = q_{\mathrm{mon}}(T) u_n(T) + r_n(T)$ gives $r_n \in \mathbb{F}_p[T]$ with either $r_n = 0$ or $\deg r_n < d$, and evaluating at $\zeta$ yields $\zeta^n = r_n(\zeta) \in V$. Since $\mathbb{F}_p$ is finite of size $p$, the map $\mathbb{F}_p^d \to V$, $(c_0, \ldots, c_{d-1}) \mapsto \sum_{i=0}^{d-1} c_i \zeta^i$, is surjective (by induction on the $\mathbb{F}_p$-span), so $V$ is finite (of cardinality at most $p^d$). By the pigeonhole principle, the map $\mathbb{N} \to V$, $n \mapsto \zeta^n$, is not injective: there exist $m < n$ with $\zeta^m = \zeta^n$. Multiplying by $\zeta^{-m}$ in $k^\times$ gives $\zeta^{n - m} = 1$ with $n - m \ge 1$, so $\zeta$ has finite multiplicative order.
+
+(2) Follows immediately from the first paragraph of part 1 (using $\zeta = 2 \in k^\times$).
+
+(3) If $k$ is not locally finite, choose $\zeta \in k^\times$ of infinite multiplicative order. Then $n \mapsto \zeta^n$ is injective from $\mathbb{N}$ to $k$ (if $\zeta^m = \zeta^n$ with $m < n$, then $\zeta^{n - m} = 1$), so $k$ is infinite.
+
+\end{proof}
+
+\begin{proof}[Proof of the main results of Section~1.2]
+Theorem~1.1 combines Theorem~2.3(1) ($5$ generators and $12$ distinct defining relations), Theorem~3.6 and Theorem~5.6(1) (part 1), Corollary~4.9 and Theorem~5.6(2)--(3) (part 2), Theorem~5.3 and Theorem~5.6(2) (part 3), Theorem~5.4 (part 4), and Corollary~5.5 (part 5). Theorem~1.4 combines Theorem~6.1 and Theorem~6.2, and Theorem~1.5 combines Theorem~6.3 and Theorem~6.4.
+
+For Theorem~1.2, the characterization of locally finite fields and the infinitude of every non-locally-finite field are given by Theorem~7.1. For any field $k$ and any affine height-shift datum $P$ over $k$, Theorem~1.1 shows that $A(P)$ is finitely presented over $k$ (with $5$ generators and $12$ relations), has infinite representation type, and admits no generic left module. Applying this to $P = P_{\mathrm{add}}(k)$ yields the algebra $A_k$ over every field $k$ of characteristic zero; applying it to $P = P_{\mathrm{mult}}(\zeta)$ yields the algebra $A_{k, \zeta}$ for every non-torsion unit $\zeta \in k^\times$, and hence proves the existence of such an algebra over every non-locally-finite field $k$ (since by definition of local finiteness there exists $\zeta \in k^\times$ not of finite multiplicative order).
+
+For an arbitrary prime $p$, consider the rational function field $k = \mathbb{F}_p(X)$ and the nonzero element $X \in \mathbb{F}_p(X)^\times$. For every integer $n \ge 1$, if $X^n = 1$ in $\mathbb{F}_p(X)$, injectivity of the algebra map $\mathbb{F}_p[X] \hookrightarrow \mathbb{F}_p(X)$ would give $X^n = 1$ in $\mathbb{F}_p[X]$, whereas taking polynomial degrees gives $n = 0$, a contradiction. Thus $X \in \mathbb{F}_p(X)^\times$ has infinite multiplicative order, so $\mathbb{F}_p(X)$ is infinite and $A_{\mathbb{F}_p(X), X}$ is a finitely presented counterexample over $\mathbb{F}_p(X)$. Likewise, let $\iota : \mathbb{F}_p(X) \hookrightarrow \overline{\mathbb{F}_p(X)}$ be the canonical field embedding into an algebraic closure; then $\zeta = \iota(X) \in \overline{\mathbb{F}_p(X)}^\times$ also has infinite multiplicative order (since $\iota(X)^n = 1$ implies $\iota(X^n) = \iota(1)$, hence $X^n = 1$ by injectivity of $\iota$), so $\overline{\mathbb{F}_p(X)}$ is an infinite algebraically closed field of characteristic $p$ and $A_{\overline{\mathbb{F}_p(X)}, \iota(X)}$ is a finitely presented counterexample over $\overline{\mathbb{F}_p(X)}$.
+
+Finally, for Corollary~1.3 (in any fixed universe $u$), take $k$ to be the rational field $\mathbb{Q}$ (lifted to universe $u$), which is an infinite field of characteristic zero, and set $A = A_k$. Then $A$ is finitely presented over $k$, admits the infinite family $(S_{i+1})_{i \ge 0}$ of pairwise non-isomorphic finite-dimensional indecomposable left $A$-modules, and admits no generic left $A$-module, refuting the universal assertion.
+
+\end{proof}
+
+\section{Formal Verification}
+
+Every definition, lemma, theorem, and corollary in Sections 1--7 has been completely formalized and mechanically verified in Lean 4 without any unfinished goals or custom axioms. The resulting development relies solely on the three standard foundational axioms \leandecl{propext}, \leandecl{Classical.\allowbreak{}choice}, and \leandecl{Quot.\allowbreak{}sound}, and establishes the universe-polymorphic refutation \leandecl{Mathoverflow500099.\allowbreak{}not\_\allowbreak{}main} across every type universe \leandecl{u} together with the full endofinite structure theory of \leandecl{ShiftLeavitt P}, the explicit characteristic-zero and positive-characteristic counterexample families (including \leandecl{RatFunc (ZMod p)} and \leandecl{AlgebraicClosure (RatFunc (ZMod p))} for every prime \leandecl{p}), the forced non-Noetherianity and non-PI theorems, the exact relation count $|R(P)| = 12$, the characterization of locally finite fields, and the complementary positive existence theorem for infinite-dimensional left Ore, left Noetherian, and commutative domains.
+
+Table~3 gives the exact declaration-level correspondence between the results of this paper and the public definitions and all fifty public theorems in \leandecl{Mathoverflow500099.\allowbreak{}lean}, ordered by strictly ascending source line number.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{2.25in}p{2.95in}r@{}}
+\caption{Correspondence between mathematical constructs and formalized public declarations in \leandecl{Mathoverflow500099.\allowbreak{}lean}.}\\
+\toprule
+Paper reference & Formalized declaration & Line \\
+\midrule
+\endfirsthead
+\toprule
+Paper reference & Formalized declaration & Line \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\raggedright\arraybackslash Sec. 1.1 (finite presentation) & \raggedright\arraybackslash \leandecl{IsFinitelyPresented} & \texttt{L87} \\
+\raggedright\arraybackslash Sec. 1.1 (indecomposable module) & \raggedright\arraybackslash \leandecl{IsIndecomposableModule} & \texttt{L94} \\
+\raggedright\arraybackslash Sec. 1.1 (finite-dimensional module) & \raggedright\arraybackslash \leandecl{IsFiniteDimensional} & \texttt{L98} \\
+\raggedright\arraybackslash Sec. 1.1 (generic module) & \raggedright\arraybackslash \leandecl{IsGenericModule} & \texttt{L104} \\
+\raggedright\arraybackslash Sec. 1.1 (infinite rep. type) & \raggedright\arraybackslash \leandecl{HasInfiniteRepresentationType} & \texttt{L109} \\
+\raggedright\arraybackslash Sec. 1.1 (strongly unbounded) & \raggedright\arraybackslash \leandecl{IsStronglyUnbounded} & \texttt{L116} \\
+\raggedright\arraybackslash Sec. 1.2 (locally finite field) & \raggedright\arraybackslash \leandecl{IsLocallyFiniteField} & \texttt{L124} \\
+\raggedright\arraybackslash Def. 2.1 (affine shift datum) & \raggedright\arraybackslash \leandecl{ShiftParams} & \texttt{L183} \\
+\raggedright\arraybackslash Def. 2.2 (algebra $A(P)$) & \raggedright\arraybackslash \leandecl{ShiftLeavitt} & \texttt{L327} \\
+\raggedright\arraybackslash Def. 2.2 (char.-zero $A_k$) & \raggedright\arraybackslash \leandecl{TruncatedLeavitt} & \texttt{L332} \\
+\raggedright\arraybackslash Def. 2.2 (mult. $A_{k, \zeta}$) & \raggedright\arraybackslash \leandecl{MultTruncatedLeavitt} & \texttt{L337} \\
+\raggedright\arraybackslash Thm. 2.3(1) (finite presentation) & \raggedright\arraybackslash \leandecl{ShiftLeavitt.\allowbreak{}isFinitelyPresented} & \texttt{L364} \\
+\raggedright\arraybackslash Eq. (8) (spectral polynomial $P_N(z)$) & \raggedright\arraybackslash \leandecl{ShiftLeavitt.\allowbreak{}specPoly} & \texttt{L416} \\
+\raggedright\arraybackslash Thm. 2.3(2) (generator relations) & \raggedright\arraybackslash \leandecl{ShiftLeavitt.\allowbreak{}isTuple\_\allowbreak{}generators} & \texttt{L429} \\
+\raggedright\arraybackslash Thm. 2.3(2) (universal lift) & \raggedright\arraybackslash \leandecl{ShiftLeavitt.\allowbreak{}liftAlgHom} & \texttt{L513} \\
+\raggedright\arraybackslash Thm. 2.3(3) (generator induction) & \raggedright\arraybackslash \leandecl{ShiftLeavitt.\allowbreak{}induction\_\allowbreak{}on} & \texttt{L555} \\
+\raggedright\arraybackslash Def. 3.1 (tree nodes $\mathcal{T}_m$) & \raggedright\arraybackslash \leandecl{TreeNode} & \texttt{L799} \\
+\raggedright\arraybackslash Prop. 3.2 ($|\mathcal{T}_m| = 2^m - 1$) & \raggedright\arraybackslash \leandecl{card\_\allowbreak{}treeNode} & \texttt{L859} \\
+\raggedright\arraybackslash Lem. 3.4 (representation $\rho_m$) & \raggedright\arraybackslash \leandecl{treeRep} & \texttt{L1113} \\
+\raggedright\arraybackslash Thm. 3.6 (tree module $S_m$) & \raggedright\arraybackslash \leandecl{TreeModule} & \texttt{L1118} \\
+\raggedright\arraybackslash Prop. 3.2 ($\dim_k S_m = 2^m - 1$) & \raggedright\arraybackslash \leandecl{finrank\_\allowbreak{}treeModule} & \texttt{L1156} \\
+\raggedright\arraybackslash Thm. 3.6(1) (matrix units $q_u e p_v$) & \raggedright\arraybackslash \leandecl{treeRep\_\allowbreak{}matrixUnit} & \texttt{L1346} \\
+\raggedright\arraybackslash Thm. 3.6(2) (surjectivity of $\rho_m$) & \raggedright\arraybackslash \leandecl{treeRep\_\allowbreak{}surjective} & \texttt{L1363} \\
+\raggedright\arraybackslash Thm. 3.6(3) (simplicity of $S_m$) & \raggedright\arraybackslash \leandecl{isSimpleModule\_\allowbreak{}treeModule} & \texttt{L1388} \\
+\raggedright\arraybackslash Thm. 3.6(3) (scalar endomorphisms) & \raggedright\arraybackslash \leandecl{treeModule\_\allowbreak{}end\_\allowbreak{}eq\_\allowbreak{}smul} & \texttt{L1424} \\
+\raggedright\arraybackslash Thm. 3.6(3) ($k \cong \mathrm{End}_{A(P)}(S_m)$) & \raggedright\arraybackslash \leandecl{treeModule\_\allowbreak{}end\_\allowbreak{}algEquiv} & \texttt{L1468} \\
+\raggedright\arraybackslash Thm. 3.6(3) (fin.-dim. indecomposable) & \raggedright\arraybackslash \leandecl{isFiniteDimensional\_\allowbreak{}and\_\allowbreak{}indecomposable\_\allowbreak{}treeModuleCat} & \texttt{L1474} \\
+\raggedright\arraybackslash Thm. 3.6(4) ($S_m \cong S_n \iff m = n$) & \raggedright\arraybackslash \leandecl{treeModule\_\allowbreak{}nonempty\_\allowbreak{}equiv\_\allowbreak{}iff} & \texttt{L1503} \\
+\raggedright\arraybackslash Thm. 3.6(4) (infinite rep. type) & \raggedright\arraybackslash \leandecl{hasInfiniteRepresentationType} & \texttt{L1516} \\
+\raggedright\arraybackslash Thm. 4.3 (division-ring bimodules) & \raggedright\arraybackslash \leandecl{specPoly\_\allowbreak{}pow\_\allowbreak{}annihilate\_\allowbreak{}of\_\allowbreak{}divisionRing} & \texttt{L1822} \\
+\raggedright\arraybackslash Thm. 4.6 (ascending $E$-socle bound) & \raggedright\arraybackslash \leandecl{specPoly\_\allowbreak{}pow\_\allowbreak{}annihilate\_\allowbreak{}of\_\allowbreak{}compositionSeries} & \texttt{L2207} \\
+\raggedright\arraybackslash Thm. 4.8 (Jordan-block elimination) & \raggedright\arraybackslash \leandecl{specPoly\_\allowbreak{}annihilate\_\allowbreak{}of\_\allowbreak{}pow\_\allowbreak{}annihilate} & \texttt{L2604} \\
+\raggedright\arraybackslash Cor. 4.9 (endofinite annihilation) & \raggedright\arraybackslash \leandecl{specPoly\_\allowbreak{}annihilate\_\allowbreak{}of\_\allowbreak{}endofinite} & \texttt{L2626} \\
+\raggedright\arraybackslash Def. 5.1(1) (root space $R_t(M)$) & \raggedright\arraybackslash \leandecl{RootSpace} & \texttt{L2645} \\
+\raggedright\arraybackslash Thm. 5.3 (canonical tree decomposition) & \raggedright\arraybackslash \leandecl{specPoly\_\allowbreak{}module\_\allowbreak{}linearEquiv} & \texttt{L3399} \\
+\raggedright\arraybackslash Thm. 5.4(1) (semisimplicity for $P_N(z) M = 0$) & \raggedright\arraybackslash \leandecl{isSemisimpleModule\_\allowbreak{}of\_\allowbreak{}specPoly\_\allowbreak{}annihilate} & \texttt{L3492} \\
+\raggedright\arraybackslash Thm. 5.4(2) (endofinite semisimplicity) & \raggedright\arraybackslash \leandecl{isSemisimpleModule\_\allowbreak{}of\_\allowbreak{}endofinite} & \texttt{L3566} \\
+\raggedright\arraybackslash Thm. 5.4(1) (indecomposables for $P_N(z) M = 0$) & \raggedright\arraybackslash \leandecl{exists\_\allowbreak{}treeModule\_\allowbreak{}equiv\_\allowbreak{}of\_\allowbreak{}indecomposable\_\allowbreak{}specPoly} & \texttt{L3574} \\
+\raggedright\arraybackslash Thm. 5.4(2) (fin.-dim. implies endofinite) & \raggedright\arraybackslash \leandecl{isEndofinite\_\allowbreak{}of\_\allowbreak{}isFiniteDimensional} & \texttt{L3634} \\
+\raggedright\arraybackslash Thm. 5.4(3) (indecomposable endofinite criterion) & \raggedright\arraybackslash \leandecl{indecomposable\_\allowbreak{}endofinite\_\allowbreak{}iff} & \texttt{L3669} \\
+\raggedright\arraybackslash Cor. 5.5(1) (no generic modules) & \raggedright\arraybackslash \leandecl{not\_\allowbreak{}exists\_\allowbreak{}genericModule\_\allowbreak{}shiftLeavitt} & \texttt{L3696} \\
+\raggedright\arraybackslash Thm. 5.4(2) (fin.-dim. semisimplicity) & \raggedright\arraybackslash \leandecl{isSemisimpleModule\_\allowbreak{}of\_\allowbreak{}isFiniteDimensional} & \texttt{L3712} \\
+\raggedright\arraybackslash Cor. 5.5(2) (fin.-dim. extensions split) & \raggedright\arraybackslash \leandecl{finiteDimensional\_\allowbreak{}shortExact\_\allowbreak{}splits} & \texttt{L3719} \\
+\raggedright\arraybackslash Thm. 5.4(3) (fin.-dim. indecomposable criterion) & \raggedright\arraybackslash \leandecl{finiteDimensional\_\allowbreak{}indecomposable\_\allowbreak{}iff} & \texttt{L3735} \\
+\raggedright\arraybackslash Cor. 5.5(3) (uniqueness per dimension) & \raggedright\arraybackslash \leandecl{finiteDimensional\_\allowbreak{}indecomposable\_\allowbreak{}unique} & \texttt{L3754} \\
+\raggedright\arraybackslash Cor. 5.5(3) (not strongly unbounded) & \raggedright\arraybackslash \leandecl{not\_\allowbreak{}isStronglyUnbounded\_\allowbreak{}shiftLeavitt} & \texttt{L3775} \\
+\raggedright\arraybackslash Thm. 6.1 (not left Noetherian) & \raggedright\arraybackslash \leandecl{not\_\allowbreak{}isNoetherianRing\_\allowbreak{}shiftLeavitt} & \texttt{L3949} \\
+\raggedright\arraybackslash Thm. 6.1 (not right Noetherian) & \raggedright\arraybackslash \leandecl{not\_\allowbreak{}isNoetherianRing\_\allowbreak{}mop\_\allowbreak{}shiftLeavitt} & \texttt{L3981} \\
+\raggedright\arraybackslash Thm. 2.3(1) ($|R(P)| = 12$) & \raggedright\arraybackslash \leandecl{card\_\allowbreak{}shiftLeavittRelSet} & \texttt{L4019} \\
+\raggedright\arraybackslash Thm. 6.2(1) (infinite-dimensionality) & \raggedright\arraybackslash \leandecl{not\_\allowbreak{}finiteDimensional\_\allowbreak{}shiftLeavitt} & \texttt{L4155} \\
+\raggedright\arraybackslash Thm. 6.2(2) (no polynomial identity) & \raggedright\arraybackslash \leandecl{no\_\allowbreak{}polynomial\_\allowbreak{}identity\_\allowbreak{}shiftLeavitt} & \texttt{L4172} \\
+\raggedright\arraybackslash Thm. 5.6(1) ($\mathrm{endolen}(S_m) = 2^m - 1$) & \raggedright\arraybackslash \leandecl{endCompositionSeries\_\allowbreak{}treeModule} & \texttt{L4354} \\
+\raggedright\arraybackslash Thm. 5.6(2) (full endofinite criterion) & \raggedright\arraybackslash \leandecl{isEndofinite\_\allowbreak{}iff\_\allowbreak{}exists\_\allowbreak{}specPoly\_\allowbreak{}annihilate} & \texttt{L4473} \\
+\raggedright\arraybackslash Thm. 5.6(3) (sharp bound $2^{t+1} - 1 \le L$) & \raggedright\arraybackslash \leandecl{two\_\allowbreak{}pow\_\allowbreak{}sub\_\allowbreak{}one\_\allowbreak{}le\_\allowbreak{}endCompositionSeries\_\allowbreak{}length} & \texttt{L4755} \\
+\raggedright\arraybackslash Thm. 6.3(2) ($\mathrm{End}_A(Q)$-simplicity) & \raggedright\arraybackslash \leandecl{isSimpleModule\_\allowbreak{}end\_\allowbreak{}oreDivisionRing} & \texttt{L4911} \\
+\raggedright\arraybackslash Thm. 6.3(3) (left Ore generic module) & \raggedright\arraybackslash \leandecl{exists\_\allowbreak{}genericModule\_\allowbreak{}of\_\allowbreak{}leftOreDomain} & \texttt{L4932} \\
+\raggedright\arraybackslash Thm. 6.4 (Goldie left Ore set) & \raggedright\arraybackslash \leandecl{nonempty\_\allowbreak{}leftOreSet\_\allowbreak{}of\_\allowbreak{}isNoetherian\_\allowbreak{}domain} & \texttt{L4984} \\
+\raggedright\arraybackslash Thm. 6.4 (left Noeth. generic module) & \raggedright\arraybackslash \leandecl{exists\_\allowbreak{}genericModule\_\allowbreak{}of\_\allowbreak{}isNoetherian\_\allowbreak{}domain} & \texttt{L5066} \\
+\raggedright\arraybackslash Thm. 6.4 (comm. domain generic module) & \raggedright\arraybackslash \leandecl{exists\_\allowbreak{}genericModule\_\allowbreak{}of\_\allowbreak{}commDomain} & \texttt{L5075} \\
+\raggedright\arraybackslash Thm. 7.1(1) (locally finite criterion) & \raggedright\arraybackslash \leandecl{isLocallyFiniteField\_\allowbreak{}iff} & \texttt{L5094} \\
+\raggedright\arraybackslash Thm. 7.1(2) (char. zero not locally finite) & \raggedright\arraybackslash \leandecl{not\_\allowbreak{}isLocallyFiniteField\_\allowbreak{}of\_\allowbreak{}charZero} & \texttt{L5214} \\
+\raggedright\arraybackslash Thm. 7.1(3) (non-locally-finite is infinite) & \raggedright\arraybackslash \leandecl{infinite\_\allowbreak{}of\_\allowbreak{}not\_\allowbreak{}isLocallyFiniteField} & \texttt{L5225} \\
+\raggedright\arraybackslash Thm. 1.2 (general $A(P)$ counterexample) & \raggedright\arraybackslash \leandecl{counterexample\_\allowbreak{}shiftLeavitt} & \texttt{L5238} \\
+\raggedright\arraybackslash Thm. 1.2(1) (char.-zero counterexample) & \raggedright\arraybackslash \leandecl{counterexample\_\allowbreak{}truncatedLeavitt} & \texttt{L5249} \\
+\raggedright\arraybackslash Thm. 1.2(2) (mult. counterexample) & \raggedright\arraybackslash \leandecl{counterexample\_\allowbreak{}multTruncatedLeavitt} & \texttt{L5259} \\
+\raggedright\arraybackslash Thm. 1.2 (all non-locally-finite fields) & \raggedright\arraybackslash \leandecl{exists\_\allowbreak{}counterexample\_\allowbreak{}of\_\allowbreak{}not\_\allowbreak{}locallyFinite} & \texttt{L5270} \\
+\raggedright\arraybackslash Thm. 1.2(2) (counterexample over $\mathbb{F}_p(X)$) & \raggedright\arraybackslash \leandecl{counterexample\_\allowbreak{}ratFunc\_\allowbreak{}zmod} & \texttt{L5299} \\
+\raggedright\arraybackslash Thm. 1.2(2) (counterexample over $\overline{\mathbb{F}_p(X)}$) & \raggedright\arraybackslash \leandecl{counterexample\_\allowbreak{}algClosure\_\allowbreak{}ratFunc\_\allowbreak{}zmod} & \texttt{L5317} \\
+\raggedright\arraybackslash Cor. 1.3 (universal disproof) & \raggedright\arraybackslash \leandecl{not\_\allowbreak{}main} & \texttt{L5349} \\
+\end{longtable}}
+
+\begin{thebibliography}{99}
+
+\bibitem{r1} G. Abrams, P. Ara, and M. Siles Molina, \emph{Leavitt Path Algebras}, Lecture Notes in Math., vol. 2191, Springer, London, 2017. \url{https://doi.org/10.1007/978-1-4471-7344-1}
+
+\bibitem{r2} M. Auslander, \emph{Representation theory of Artin algebras. I}, Comm. Algebra \textbf{1} (1974), no. 3, 177--268. \url{https://doi.org/10.1080/00927877408548230}
+
+\bibitem{r3} R. Bautista, \emph{On algebras of strongly unbounded representation type}, Comment. Math. Helv. \textbf{60} (1985), no. 1, 392--399. \url{https://doi.org/10.1007/BF02567422}
+
+\bibitem{r4} W. Crawley-Boevey, \emph{Tame algebras and generic modules}, Proc. London Math. Soc. (3) \textbf{63} (1991), no. 2, 241--265. \url{https://doi.org/10.1112/plms/s3-63.2.241}
+
+\bibitem{r5} W. Crawley-Boevey, \emph{Modules of finite length over their endomorphism rings}, in \emph{Representations of Algebras and Related Topics} (Kyoto, 1990), London Math. Soc. Lecture Note Ser., vol. 168, Cambridge Univ. Press, Cambridge, 1992, pp. 127--184. \url{https://doi.org/10.1017/CBO9780511661853.005}
+
+\bibitem{r6} A. W. Goldie, \emph{Semi-prime rings with maximum condition}, Proc. London Math. Soc. (3) \textbf{10} (1960), no. 1, 201--220. \url{https://doi.org/10.1112/plms/s3-10.1.201}
+
+\bibitem{r7} I. Herzog, \emph{The Ziegler spectrum of a locally coherent Grothendieck category}, Proc. London Math. Soc. (3) \textbf{74} (1997), no. 3, 503--558. \url{https://doi.org/10.1112/S002461159700018X}
+
+\bibitem{r8} kevkev1695, \emph{Generic modules over finitely presented algebras of infinite representation type}, MathOverflow question 500099, September 2025. \url{https://mathoverflow.net/questions/500099}
+
+\bibitem{r9} H. Krause, \emph{The spectrum of a locally coherent category}, J. Pure Appl. Algebra \textbf{114} (1997), no. 3, 259--271. \url{https://doi.org/10.1016/S0022-4049(95)00172-7}
+
+\bibitem{r10} H. Krause, \emph{Generic modules over Artin algebras}, Proc. London Math. Soc. (3) \textbf{76} (1998), no. 2, 276--306. \url{https://doi.org/10.1112/S0024611598000094}
+
+\bibitem{r11} H. Krause, \emph{The spectrum of a module category}, Mem. Amer. Math. Soc. \textbf{149} (2001), no. 707. \url{https://doi.org/10.1090/memo/0707}
+
+\bibitem{r12} W. G. Leavitt, \emph{The module type of a ring}, Trans. Amer. Math. Soc. \textbf{103} (1962), no. 1, 113--130. \url{https://doi.org/10.1090/S0002-9947-1962-0132764-X}
+
+\bibitem{r13} M. Prest, \emph{Model Theory and Modules}, London Math. Soc. Lecture Note Ser., vol. 130, Cambridge Univ. Press, Cambridge, 1988. \url{https://doi.org/10.1017/CBO9780511600562}
+
+\bibitem{r14} M. Prest, \emph{Purity, Spectra and Localisation}, Encyclopedia Math. Appl., vol. 121, Cambridge Univ. Press, Cambridge, 2009. \url{https://doi.org/10.1017/CBO9781139644242}
+
+\bibitem{r15} A. V. Ro\u{\i}ter, \emph{Unboundedness of the dimensions of the indecomposable representations of an algebra which has infinitely many indecomposable representations}, Math. USSR-Izv. \textbf{2} (1968), no. 6, 1223--1230. \url{https://doi.org/10.1070/IM1968v002n06ABEH000727}
+
+\end{thebibliography}
+
+\end{document}

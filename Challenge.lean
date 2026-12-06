@@ -6,6 +6,7 @@ public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 
 @[expose] public section
+set_option maxSynthPendingDepth 3
 namespace Mathoverflow500099
 open Polynomial
 open scoped nonZeroDivisors
